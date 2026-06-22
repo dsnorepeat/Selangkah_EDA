@@ -1,0 +1,1682 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.4.555">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>SELANGKAH Content Exploratory Data Analysis</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="index_files/libs/clipboard/clipboard.min.js"></script>
+<script src="index_files/libs/quarto-html/quarto.js"></script>
+<script src="index_files/libs/quarto-html/popper.min.js"></script>
+<script src="index_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="index_files/libs/quarto-html/anchor.min.js"></script>
+<link href="index_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="index_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="index_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="index_files/libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<link href="index_files/libs/htmltools-fill-0.5.8.1/fill.css" rel="stylesheet">
+<script src="index_files/libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+<script src="index_files/libs/plotly-binding-4.10.4/plotly.js"></script>
+<script src="index_files/libs/typedarray-0.1/typedarray.min.js"></script>
+<script src="index_files/libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<link href="index_files/libs/crosstalk-1.2.1/css/crosstalk.min.css" rel="stylesheet">
+<script src="index_files/libs/crosstalk-1.2.1/js/crosstalk.min.js"></script>
+<link href="index_files/libs/plotly-htmlwidgets-css-2.11.1/plotly-htmlwidgets.css" rel="stylesheet">
+<script src="index_files/libs/plotly-main-2.11.1/plotly-latest.min.js"></script>
+<link href="index_files/libs/datatables-css-0.0.0/datatables-crosstalk.css" rel="stylesheet">
+<script src="index_files/libs/datatables-binding-0.34.0/datatables.js"></script>
+<link href="index_files/libs/dt-core-1.13.6/css/jquery.dataTables.min.css" rel="stylesheet">
+<link href="index_files/libs/dt-core-1.13.6/css/jquery.dataTables.extra.css" rel="stylesheet">
+<script src="index_files/libs/dt-core-1.13.6/js/jquery.dataTables.min.js"></script>
+<link href="index_files/libs/nouislider-7.0.10/jquery.nouislider.min.css" rel="stylesheet">
+<script src="index_files/libs/nouislider-7.0.10/jquery.nouislider.min.js"></script>
+<link href="index_files/libs/selectize-0.12.0/selectize.bootstrap3.css" rel="stylesheet">
+<script src="index_files/libs/selectize-0.12.0/selectize.min.js"></script>
+<style>
+h1.title {
+  text-align: center;
+}
+/* Membuat seluruh teks artikel rata kanan-kiri */
+body, p, li {
+  text-align: justify;
+}
+</style>
+
+
+</head>
+
+<body>
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-full toc-left">
+<div id="quarto-sidebar-toc-left" class="sidebar toc-left">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Daftar Isi</h2>
+   
+  <ul>
+  <li><a href="#total-engagement-selangkah-dan-bukan-selangkah" id="toc-total-engagement-selangkah-dan-bukan-selangkah" class="nav-link active" data-scroll-target="#total-engagement-selangkah-dan-bukan-selangkah">Total Engagement Selangkah dan Bukan Selangkah</a></li>
+  <li><a href="#content-niche-performance" id="toc-content-niche-performance" class="nav-link" data-scroll-target="#content-niche-performance">‘Content Niche’ Performance</a>
+  <ul class="collapse">
+  <li><a href="#selangkah-niche-rank" id="toc-selangkah-niche-rank" class="nav-link" data-scroll-target="#selangkah-niche-rank">Selangkah – Niche Rank</a></li>
+  <li><a href="#lovepink---niche-rank" id="toc-lovepink---niche-rank" class="nav-link" data-scroll-target="#lovepink---niche-rank">Lovepink - Niche Rank</a></li>
+  </ul></li>
+  <li><a href="#activity-tractions-selangkah" id="toc-activity-tractions-selangkah" class="nav-link" data-scroll-target="#activity-tractions-selangkah">Activity Tractions: Selangkah</a>
+  <ul class="collapse">
+  <li><a href="#niche-1-info-skrining" id="toc-niche-1-info-skrining" class="nav-link" data-scroll-target="#niche-1-info-skrining">Niche 1: info skrining</a></li>
+  <li><a href="#niche-2-pr-activation" id="toc-niche-2-pr-activation" class="nav-link" data-scroll-target="#niche-2-pr-activation">Niche 2: (PR) Activation</a></li>
+  <li><a href="#niche-3-event-report" id="toc-niche-3-event-report" class="nav-link" data-scroll-target="#niche-3-event-report">Niche 3: Event Report</a></li>
+  <li><a href="#niche-4-testimonial" id="toc-niche-4-testimonial" class="nav-link" data-scroll-target="#niche-4-testimonial">Niche 4: Testimonial</a></li>
+  </ul></li>
+  <li><a href="#featured-people-selangkah" id="toc-featured-people-selangkah" class="nav-link" data-scroll-target="#featured-people-selangkah">Featured People: Selangkah</a></li>
+  <li><a href="#activity-tractions-lovepink" id="toc-activity-tractions-lovepink" class="nav-link" data-scroll-target="#activity-tractions-lovepink">Activity Tractions: Lovepink</a>
+  <ul class="collapse">
+  <li><a href="#niche-1-educational" id="toc-niche-1-educational" class="nav-link" data-scroll-target="#niche-1-educational">Niche 1: Educational</a></li>
+  <li><a href="#niche-2-activation" id="toc-niche-2-activation" class="nav-link" data-scroll-target="#niche-2-activation">Niche 2: Activation</a></li>
+  <li><a href="#niche-3-movement-highlight" id="toc-niche-3-movement-highlight" class="nav-link" data-scroll-target="#niche-3-movement-highlight">Niche 3: Movement Highlight</a></li>
+  <li><a href="#niche-4-story-gimmick" id="toc-niche-4-story-gimmick" class="nav-link" data-scroll-target="#niche-4-story-gimmick">Niche 4: Story Gimmick</a></li>
+  <li><a href="#niche-6-screening" id="toc-niche-6-screening" class="nav-link" data-scroll-target="#niche-6-screening">Niche 6: Screening</a></li>
+  </ul></li>
+  <li><a href="#encore-inspection-tool" id="toc-encore-inspection-tool" class="nav-link" data-scroll-target="#encore-inspection-tool">Encore: Inspection Tool</a>
+  <ul class="collapse">
+  <li><a href="#selangkah" id="toc-selangkah" class="nav-link" data-scroll-target="#selangkah">Selangkah</a></li>
+  <li><a href="#lovepink" id="toc-lovepink" class="nav-link" data-scroll-target="#lovepink">Lovepink</a></li>
+  </ul></li>
+  </ul>
+</nav>
+</div>
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+</div>
+<main class="content column-page-right" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">SELANGKAH Content Exploratory Data Analysis</h1>
+</div>
+
+
+
+<div class="quarto-title-meta column-page-right">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="kucing1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="348"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><b>TL;DR</b><br>
+karena ini adalah <i>Exploratory Data Analysis</i>, dan kemungkinan pembahasan tentang data seperti ini bakal cukup berat, saya coba membahas artikel ini dengan bahasa se-ringan dan se-informal mungkin. Harapannya, potensi bingung karena penyampaian bisa diminimalisir. Amin, mohon izin. 🙏 <br></p>
+<p>Saya ingin menganalisis engagement konten IG <code>selangkahbysiloam</code>, dan jika ada akun IG serupa semoga bisa saya komparasikan.</p>
+<p>Setelah mengumpulkan data dari 100 konten terbaru secara manual; ((betul, manual. Karena keterbatasan tools yang <del>disengaja oleh para kapitalis lembah silikon Amerika</del>)), saya tertarik untuk menyederhanakan 4 metriks engagement (like, comment, share, dan save) ke dalam dua kategori, yaitu Classic Metrics (like+comment); dan Purposive Metrics (share+save) <br></p>
+<section id="total-engagement-selangkah-dan-bukan-selangkah" class="level1">
+<h1>Total Engagement Selangkah dan Bukan Selangkah</h1>
+<div class="cell">
+<details class="code-fold">
+<summary>Show Code</summary>
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(plotly)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="st">`</span><span class="at">%out%</span><span class="st">`</span><span class="ot">&lt;-</span> <span class="cf">function</span>(a,b)<span class="sc">!</span>a<span class="sc">%in%</span>b</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>selangkah_IG <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="st">"selangkah_IG.Rds"</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>lovepink <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="st">"lovepink_IG.Rds"</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>selangkah_engagement <span class="ot">&lt;-</span> </span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>selangkah_IG <span class="sc">%&gt;%</span> <span class="fu">filter</span>(Featured <span class="sc">%out%</span> <span class="fu">c</span>(<span class="st">"KOL"</span>, <span class="st">"Artist"</span>, <span class="st">"Direksi"</span>)) <span class="sc">%&gt;%</span>  <span class="fu">select</span>(Classic_Engagement, Purposive_Engagement) <span class="sc">%&gt;%</span> </span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>   <span class="fu">summarise</span>(<span class="fu">across</span>(<span class="fu">where</span>(is.numeric), sum, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)) <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">Account =</span> <span class="st">"selangkahbysiloam"</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>lovepink_engagement <span class="ot">&lt;-</span> </span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  lovepink <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">Classic_Engagement =</span> likesCount <span class="sc">+</span> commentsCount,</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">Purposive_Engagement =</span> ShareCount <span class="sc">+</span> SaveCount</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span>  <span class="fu">select</span>(Classic_Engagement, Purposive_Engagement) <span class="sc">%&gt;%</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="fu">across</span>(<span class="fu">where</span>(is.numeric), sum, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)) <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">Account =</span> <span class="st">"lovepink"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show Code</summary>
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_rows</span>(selangkah_engagement, lovepink_engagement) <span class="sc">%&gt;%</span> <span class="fu">select</span>(Account, Classic_Engagement, Purposive_Engagement) <span class="sc">%&gt;%</span> <span class="fu">rename</span>(<span class="at">PurposiveMetrics =</span> Purposive_Engagement, <span class="at">ClassicMetrics =</span> Classic_Engagement) <span class="sc">%&gt;%</span> knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">format.args =</span> <span class="fu">list</span>(<span class="at">big.mark =</span> <span class="st">","</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Account</th>
+<th style="text-align: right;">ClassicMetrics</th>
+<th style="text-align: right;">PurposiveMetrics</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">selangkahbysiloam</td>
+<td style="text-align: right;">12,956</td>
+<td style="text-align: right;">9,739</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">lovepink</td>
+<td style="text-align: right;">14,788</td>
+<td style="text-align: right;">1,352</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Saya menggunakan akun <code>lovepink</code> sebagai pembanding. Menariknya, besaran <em>PurposiveMetrics</em> pada akun Selangkah jauh lebih tinggi daripada Lovepink. Tandanya, dari segi kebermanfaatan konten, beberapa IG post selangkah dinilai bermanfaat sebagai sebuah informasi yang layak di-save atau share, walaupun kita tetap perlu cari tahu niche konten apa yang membuat <code>selangkahbysiloam</code> lebih unggul dalam interaksi save dan share tsb.</p>
+</section>
+<section id="content-niche-performance" class="level1">
+<h1>‘Content Niche’ Performance</h1>
+<p>Sekarang, mari kita lihat peringkat Niche konten Selangkah VS Lovepink</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show Code</summary>
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>perfm_selangkah <span class="ot">&lt;-</span> </span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>selangkah_IG <span class="sc">%&gt;%</span> <span class="fu">filter</span>(Featured <span class="sc">%out%</span> <span class="fu">c</span>(<span class="st">"KOL"</span>, <span class="st">"Artist"</span>, <span class="st">"Direksi"</span>)) <span class="sc">%&gt;%</span> <span class="fu">select</span>(Niche, Classic_Engagement, Purposive_Engagement) <span class="sc">%&gt;%</span> <span class="fu">group_by</span>(Niche) <span class="sc">%&gt;%</span> <span class="fu">summarise</span>(<span class="at">Classic_Engagement =</span> <span class="fu">sum</span>(Classic_Engagement), <span class="at">Purposive_Engagement =</span> <span class="fu">sum</span>(Purposive_Engagement)) <span class="sc">%&gt;%</span> <span class="fu">arrange</span>(<span class="fu">desc</span>(Purposive_Engagement)) <span class="sc">%&gt;%</span> <span class="fu">rename</span>(<span class="at">PurposiveMetrics =</span> Purposive_Engagement, <span class="at">ClassicMetrics =</span> Classic_Engagement) </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+</div>
+<section id="selangkah-niche-rank" class="level3">
+<h3 class="anchored" data-anchor-id="selangkah-niche-rank">Selangkah – Niche Rank</h3>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Niche</th>
+<th style="text-align: right;">ClassicMetrics</th>
+<th style="text-align: right;">PurposiveMetrics</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Info Screening</td>
+<td style="text-align: right;">8,341</td>
+<td style="text-align: right;">9,054</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Activation</td>
+<td style="text-align: right;">1,001</td>
+<td style="text-align: right;">285</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Event Report</td>
+<td style="text-align: right;">2,166</td>
+<td style="text-align: right;">272</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Testimonial</td>
+<td style="text-align: right;">452</td>
+<td style="text-align: right;">102</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">HMA Award</td>
+<td style="text-align: right;">687</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Movement Highlight</td>
+<td style="text-align: right;">271</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Year-End Post</td>
+<td style="text-align: right;">38</td>
+<td style="text-align: right;">8</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><br></p>
+<p>Beberapa Niche di atas adalah pengkategorian berdasarkan interpretasi saya ke setiap konten, dengan urutan list sesuai besaran <code>PurposiveMetrics</code> (save+share). Penjelasan lengkapnya berikut ini:</p>
+<ul>
+<li><b>Info Screening</b>: semua postingan yang menampilkan tanggal, tempat, partner, dan kuota screening dengan jelas; mengajak audiens untuk berpartisipasi.<br>
+</li>
+<li><b>Activation</b>: event non skrining yang bisa menjadi pancingan engagement yang lebih tinggi (PR Activation).<br>
+</li>
+<li><b>Event Report</b>: laporan terselenggaranya event screening tertentu.<br>
+</li>
+<li><b>Testimonial</b>: cerita peserta skrining, dengan angle apapun.<br>
+</li>
+<li><b>HMA Award</b>, hanya ada 1 postingan.<br>
+</li>
+<li><b>Movement Highlight</b>: highlight gerakan, “apa itu selangkah”<br>
+</li>
+<li><b>Year-End</b>, hanya ada 2 postingan.</li>
+</ul>
+<p>Bagaimana dengan lovepink?</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show Code</summary>
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>temp_lovepink <span class="ot">&lt;-</span> </span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>lovepink <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">Classic_Engagement =</span> likesCount <span class="sc">+</span> commentsCount,</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">Purposive_Engagement =</span> ShareCount <span class="sc">+</span> SaveCount</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span>  <span class="fu">select</span>(ContentNiche, Featured, Classic_Engagement, Purposive_Engagement) </span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>perfm_lovepink <span class="ot">&lt;-</span> </span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>temp_lovepink <span class="sc">%&gt;%</span> <span class="fu">group_by</span>(ContentNiche) <span class="sc">%&gt;%</span> <span class="fu">summarise</span>(<span class="at">Classic_Engagement =</span> <span class="fu">sum</span>(Classic_Engagement), <span class="at">Purposive_Engagement =</span> <span class="fu">sum</span>(Purposive_Engagement)) <span class="sc">%&gt;%</span> <span class="fu">arrange</span>(<span class="fu">desc</span>(Purposive_Engagement)) <span class="sc">%&gt;%</span> <span class="fu">rename</span>(<span class="at">PurposiveMetrics =</span> Purposive_Engagement, <span class="at">ClassicMetrics =</span> Classic_Engagement) </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+</div>
+</section>
+<section id="lovepink---niche-rank" class="level3">
+<h3 class="anchored" data-anchor-id="lovepink---niche-rank">Lovepink - Niche Rank</h3>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">ContentNiche</th>
+<th style="text-align: right;">ClassicMetrics</th>
+<th style="text-align: right;">PurposiveMetrics</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Educational</td>
+<td style="text-align: right;">2,457</td>
+<td style="text-align: right;">463</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Activation</td>
+<td style="text-align: right;">7,248</td>
+<td style="text-align: right;">353</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Movement Highlight</td>
+<td style="text-align: right;">2,886</td>
+<td style="text-align: right;">247</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Story Gimmick</td>
+<td style="text-align: right;">1,358</td>
+<td style="text-align: right;">192</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Hari Raya</td>
+<td style="text-align: right;">562</td>
+<td style="text-align: right;">73</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Screening</td>
+<td style="text-align: right;">82</td>
+<td style="text-align: right;">14</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Trendjacking</td>
+<td style="text-align: right;">195</td>
+<td style="text-align: right;">10</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><br> <i>“High-Engagement Content Niche”</i> Lovepink terlihat berbeda dengan Selangkah. <b>Konten edukatif</b> menempatkan posisi berdasarkan <code>PurposiveMetrics</code> paling tinggi, kedua teratas adalah <b>PR Activation</b>–karena aktivitas Lovepink <i>basically</i> semuanya adalah PR activation; ketiga adalah <b>movement highlight</b>: awareness terhadap identitas lovepink–jualan merchandise, kumpul bersama, pemenggalan angle dan visual tertentu”; keempat adalah <b>story gimmick:</b> romantisasi hal terkait kanker payudara dan perempuan.</p>
+<p>Menariknya untuk Lovepink, traction kegiatan skrining tidak terlalu baik. Konten promosi skrining Lovepink kurang bisa dirasakan oleh audiens (which potentially lead to small traceable amount of conversion).</p>
+<p>Kalau boleh ber-analogi, Lovepink menggunakan platform IG lebih sebagai portofolio gerakan, daripada untuk menjangkau seluas-luasnya masyarakat kepada akses deteksi dini kanker payudara.</p>
+<p>Berdasarkan data, justru Selangkah sudah berada pada titik ini, walaupun tanpa strategi konten yang spesifik dan teratur. <em>“Buktinya dimana mas?”</em> gasken ulasan berikutnya.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show Code</summary>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>info_skrining <span class="ot">&lt;-</span> </span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>selangkah_IG <span class="sc">%&gt;%</span> <span class="fu">filter</span>(Niche <span class="sc">%in%</span> <span class="st">"Info Screening"</span>) <span class="sc">%&gt;%</span> <span class="fu">filter</span>(Featured <span class="sc">%out%</span> <span class="fu">c</span>(<span class="st">"KOL"</span>, <span class="st">"Artist"</span>, <span class="st">"Direksi"</span>)) <span class="sc">%&gt;%</span> <span class="fu">group_by</span>(Niche, Supplementary) <span class="sc">%&gt;%</span> <span class="fu">summarise</span>(<span class="at">Classic_Engagement =</span> <span class="fu">sum</span>(Classic_Engagement), <span class="at">Purposive_Engagement =</span> <span class="fu">sum</span>(Purposive_Engagement)) <span class="sc">%&gt;%</span> <span class="fu">arrange</span>(<span class="fu">desc</span>(Purposive_Engagement)) <span class="sc">%&gt;%</span> <span class="fu">rename</span>(<span class="at">PurposiveMetrics =</span> Purposive_Engagement, <span class="at">ClassicMetrics =</span> Classic_Engagement, <span class="at">Activity =</span> Supplementary) </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+</div>
+</section>
+</section>
+<section id="activity-tractions-selangkah" class="level1">
+<h1>Activity Tractions: Selangkah</h1>
+<section id="niche-1-info-skrining" class="level3">
+<h3 class="anchored" data-anchor-id="niche-1-info-skrining">Niche 1: info skrining</h3>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 47%">
+<col style="width: 16%">
+<col style="width: 19%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Niche</th>
+<th style="text-align: left;">Activity</th>
+<th style="text-align: right;">ClassicMetrics</th>
+<th style="text-align: right;">PurposiveMetrics</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Info Screening</td>
+<td style="text-align: left;">Yogyakarta - Oktober 25</td>
+<td style="text-align: right;">5,737</td>
+<td style="text-align: right;">7,438</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Info Screening</td>
+<td style="text-align: left;">Yogyakarta - Cara Screening - Oktober 25</td>
+<td style="text-align: right;">584</td>
+<td style="text-align: right;">580</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Info Screening</td>
+<td style="text-align: left;">Yogyakarta - Kuota Screening - Oktober 25</td>
+<td style="text-align: right;">294</td>
+<td style="text-align: right;">378</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Info Screening</td>
+<td style="text-align: left;">Bekasi - 2026</td>
+<td style="text-align: right;">278</td>
+<td style="text-align: right;">253</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Info Screening</td>
+<td style="text-align: left;">Puskesmas Jakasetia</td>
+<td style="text-align: right;">212</td>
+<td style="text-align: right;">156</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Info Screening</td>
+<td style="text-align: left;">Alumni Santa Ursula Pos</td>
+<td style="text-align: right;">120</td>
+<td style="text-align: right;">121</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Info Screening</td>
+<td style="text-align: left;">DPIS UI</td>
+<td style="text-align: right;">826</td>
+<td style="text-align: right;">36</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Info Screening</td>
+<td style="text-align: left;">KGSB</td>
+<td style="text-align: right;">99</td>
+<td style="text-align: right;">31</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Info Screening</td>
+<td style="text-align: left;">Purwakarta</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Info Screening</td>
+<td style="text-align: left;">General - Cara Screening</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Info Screening</td>
+<td style="text-align: left;">RS Graha Sehat</td>
+<td style="text-align: right;">49</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Info Screening</td>
+<td style="text-align: left;">Yogyakarta - April 2026</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Info Screening</td>
+<td style="text-align: left;">RSU Syubbanulwathon</td>
+<td style="text-align: right;">38</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><br></p>
+<p>Ternyata event skrining yang cukup menarik perhatian publik adalah skrining Rekor MURI di Yogyakarta. Dengan sub konten “info skrining publik”, “cara mengikuti screening”, dan “kuota skrining”. Audiens terlihat cukup ter “buy-in” dengan beberapa key message dan informasi pada konten. Menunjukkan event tersebut terbuka untuk umum. Pola yang sama juga bisa kita lihat pada skrining di GOR Bekasi beberapa bulan yang lalu.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show Code</summary>
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>activation <span class="ot">&lt;-</span> </span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>selangkah_IG <span class="sc">%&gt;%</span> <span class="fu">filter</span>(Niche <span class="sc">%in%</span> <span class="st">"Activation"</span>) <span class="sc">%&gt;%</span> <span class="fu">filter</span>(Featured <span class="sc">%out%</span> <span class="fu">c</span>(<span class="st">"KOL"</span>,<span class="st">"Artist"</span>, <span class="st">"Direksi"</span>)) <span class="sc">%&gt;%</span> <span class="fu">group_by</span>(Niche, Supplementary) <span class="sc">%&gt;%</span> <span class="fu">summarise</span>(<span class="at">Classic_Engagement =</span> <span class="fu">sum</span>(Classic_Engagement), <span class="at">Purposive_Engagement =</span> <span class="fu">sum</span>(Purposive_Engagement)) <span class="sc">%&gt;%</span> <span class="fu">arrange</span>(<span class="fu">desc</span>(Purposive_Engagement)) <span class="sc">%&gt;%</span> <span class="fu">rename</span>(<span class="at">PurposiveMetrics =</span> Purposive_Engagement, <span class="at">ClassicMetrics =</span> Classic_Engagement, <span class="at">Activity =</span> Supplementary) </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+</div>
+</section>
+<section id="niche-2-pr-activation" class="level3">
+<h3 class="anchored" data-anchor-id="niche-2-pr-activation">Niche 2: (PR) Activation</h3>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Niche</th>
+<th style="text-align: left;">Activity</th>
+<th style="text-align: right;">ClassicMetrics</th>
+<th style="text-align: right;">PurposiveMetrics</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Activation</td>
+<td style="text-align: left;">Langkah Merdeka Auction</td>
+<td style="text-align: right;">906</td>
+<td style="text-align: right;">258</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Activation</td>
+<td style="text-align: left;">HealthTalk</td>
+<td style="text-align: right;">67</td>
+<td style="text-align: right;">14</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Activation</td>
+<td style="text-align: left;">Jogja Fun Run</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">13</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><br></p>
+<p>Niche tertinggi kedua adalah PR Activation. Tidak terlalu mengherankan karena konten yang dibuat untuk Activation “lelang Langkah Merdeka” cukup beragam dan banyak, namun untuk HealthTalk dan Jogja Fun Run tidak terlalu signifikan.</p>
+<p>Menurut saya, peluang Selangkah untuk memperbanyak <i>buzz</i> pada event <code>PR activation</code> cukup baik, dan sebetulnya tidak perlu membuat jenis activation yang se-beragam Lovepink; Karena kekuatan Selangkah adalah: kuota skrining yang besar, bisa menjangkau semua komunitas. Selama kuota bisa diamankan, semua sudah pasti bisa mendapatkan skrining gratis. Agak beda dengan Lovepink yang mungkin masih perlu mencari operator skrining mereka.</p>
+<p>Selangkah hanya perlu melakukan activation tertentu yang berkaitan (atau berbarengan) dengan skrining. Rekor MURI di Jogja tahun lalu sebetulnya bisa kita bilang sebagai PR Activation juga, lho.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show Code</summary>
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>event_report <span class="ot">&lt;-</span> </span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>selangkah_IG <span class="sc">%&gt;%</span> <span class="fu">filter</span>(Niche <span class="sc">%in%</span> <span class="st">"Event Report"</span>) <span class="sc">%&gt;%</span> <span class="fu">filter</span>(Featured <span class="sc">%out%</span> <span class="fu">c</span>(<span class="st">"KOL"</span>,<span class="st">"Artist"</span>, <span class="st">"Direksi"</span>)) <span class="sc">%&gt;%</span> <span class="fu">group_by</span>(Niche, Supplementary) <span class="sc">%&gt;%</span> <span class="fu">summarise</span>(<span class="at">Classic_Engagement =</span> <span class="fu">sum</span>(Classic_Engagement), <span class="at">Purposive_Engagement =</span> <span class="fu">sum</span>(Purposive_Engagement)) <span class="sc">%&gt;%</span> <span class="fu">arrange</span>(<span class="fu">desc</span>(Purposive_Engagement)) <span class="sc">%&gt;%</span> <span class="fu">rename</span>(<span class="at">PurposiveMetrics =</span> Purposive_Engagement, <span class="at">ClassicMetrics =</span> Classic_Engagement, <span class="at">Activity =</span> Supplementary) </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+</div>
+</section>
+<section id="niche-3-event-report" class="level3">
+<h3 class="anchored" data-anchor-id="niche-3-event-report">Niche 3: Event Report</h3>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 47%">
+<col style="width: 17%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Niche</th>
+<th style="text-align: left;">Activity</th>
+<th style="text-align: right;">ClassicMetrics</th>
+<th style="text-align: right;">PurposiveMetrics</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Event Report</td>
+<td style="text-align: left;">MURI Jogja</td>
+<td style="text-align: right;">569</td>
+<td style="text-align: right;">108</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Event Report</td>
+<td style="text-align: left;">Community Gathering Event Siloam Clinic</td>
+<td style="text-align: right;">67</td>
+<td style="text-align: right;">51</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Event Report</td>
+<td style="text-align: left;">Bekasi</td>
+<td style="text-align: right;">293</td>
+<td style="text-align: right;">31</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Event Report</td>
+<td style="text-align: left;">Palangkaraya</td>
+<td style="text-align: right;">94</td>
+<td style="text-align: right;">28</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Event Report</td>
+<td style="text-align: left;">KAI</td>
+<td style="text-align: right;">221</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Event Report</td>
+<td style="text-align: left;">Yogyakarta - April 2025</td>
+<td style="text-align: right;">162</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Event Report</td>
+<td style="text-align: left;">UNAIR</td>
+<td style="text-align: right;">51</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Event Report</td>
+<td style="text-align: left;">DPIS UI</td>
+<td style="text-align: right;">306</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Event Report</td>
+<td style="text-align: left;">Gereja St.&nbsp;Theresia BPN</td>
+<td style="text-align: right;">131</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Event Report</td>
+<td style="text-align: left;">PIA Ardhya Garini</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Event Report</td>
+<td style="text-align: left;">Rumpin, Bogor</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Event Report</td>
+<td style="text-align: left;">Lippo Cikarang</td>
+<td style="text-align: right;">234</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><br></p>
+<p>Laporan event, moment recapt merupakan niche yang tidak terlalu mengundang engagement tinggi. Tetapi tidak juga rendah. Semakin permainan visual konten dibuat rapi, semakin bisa diterima oleh audiens. <b>Namun</b> menariknya, selain karena visual yang baik, PurposiveMetrics (save+share) yang tinggi pada niche ini juga berbanding lurus dengan inklusivitas eventnya. Contohnya, konten laporan screening MURI di Jogja dan GOR Bekasi.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show Code</summary>
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>testimonial <span class="ot">&lt;-</span> </span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>selangkah_IG <span class="sc">%&gt;%</span> <span class="fu">filter</span>(Niche <span class="sc">%in%</span> <span class="st">"Testimonial"</span>) <span class="sc">%&gt;%</span> <span class="fu">filter</span>(Featured <span class="sc">%out%</span> <span class="fu">c</span>(<span class="st">"KOL"</span>,<span class="st">"Artist"</span>, <span class="st">"Direksi"</span>)) <span class="sc">%&gt;%</span> <span class="fu">group_by</span>(Niche, Supplementary) <span class="sc">%&gt;%</span> <span class="fu">summarise</span>(<span class="at">Classic_Engagement =</span> <span class="fu">sum</span>(Classic_Engagement), <span class="at">Purposive_Engagement =</span> <span class="fu">sum</span>(Purposive_Engagement)) <span class="sc">%&gt;%</span> <span class="fu">arrange</span>(<span class="fu">desc</span>(Purposive_Engagement)) <span class="sc">%&gt;%</span> <span class="fu">rename</span>(<span class="at">PurposiveMetrics =</span> Purposive_Engagement, <span class="at">ClassicMetrics =</span> Classic_Engagement, <span class="at">Activity =</span> Supplementary) </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+</div>
+</section>
+<section id="niche-4-testimonial" class="level3">
+<h3 class="anchored" data-anchor-id="niche-4-testimonial">Niche 4: Testimonial</h3>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 38%">
+<col style="width: 20%">
+<col style="width: 23%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Niche</th>
+<th style="text-align: left;">Activity</th>
+<th style="text-align: right;">ClassicMetrics</th>
+<th style="text-align: right;">PurposiveMetrics</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Testimonial</td>
+<td style="text-align: left;">Yogyakarta - April 2026</td>
+<td style="text-align: right;">260</td>
+<td style="text-align: right;">73</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Testimonial</td>
+<td style="text-align: left;">Yogyakarta - Oktober 25</td>
+<td style="text-align: right;">83</td>
+<td style="text-align: right;">22</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Testimonial</td>
+<td style="text-align: left;">Bekasi Timur - Ibu Vivi</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Testimonial</td>
+<td style="text-align: left;">GENERAL - Ibu Widarmi</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Testimonial</td>
+<td style="text-align: left;">Healthtalk - Siloam Mampang</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Testimonial</td>
+<td style="text-align: left;">GENERAL - Ibu Lydia</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Testimonial</td>
+<td style="text-align: left;">PIA Ardhya Garini</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Konten-konten testimonial cukup sensitif terhadap: (1) durasi, (2) poin-poin penting yang disampaikan, dan (3) kualitas editing. Pada bagian akhir artikel ini, saya sediakan alat untuk kita bisa menginspeksi per-satuan kontennya.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show Code</summary>
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>dedi_fig <span class="ot">&lt;-</span> </span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>selangkah_IG <span class="sc">%&gt;%</span> <span class="fu">filter</span>(Featured <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"KOL"</span>,<span class="st">"Artist"</span>, <span class="st">"Direksi"</span>)) <span class="sc">%&gt;%</span> <span class="fu">group_by</span>(Featured, Person, Niche, Supplementary) <span class="sc">%&gt;%</span> <span class="fu">summarise</span>(<span class="at">Classic_Engagement =</span> <span class="fu">sum</span>(Classic_Engagement), <span class="at">Purposive_Engagement =</span> <span class="fu">sum</span>(Purposive_Engagement)) <span class="sc">%&gt;%</span> <span class="fu">arrange</span>(<span class="fu">desc</span>(Purposive_Engagement)) <span class="sc">%&gt;%</span> <span class="fu">rename</span>(<span class="at">PurposiveMetrics =</span> Purposive_Engagement, <span class="at">ClassicMetrics =</span> Classic_Engagement, <span class="at">Activity =</span> Supplementary) </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+</div>
+</section>
+</section>
+<section id="featured-people-selangkah" class="level1">
+<h1>Featured People: Selangkah</h1>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 7%">
+<col style="width: 15%">
+<col style="width: 18%">
+<col style="width: 33%">
+<col style="width: 12%">
+<col style="width: 13%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Featured</th>
+<th style="text-align: left;">Person</th>
+<th style="text-align: left;">Niche</th>
+<th style="text-align: left;">Activity</th>
+<th style="text-align: right;">ClassicMetrics</th>
+<th style="text-align: right;">PurposiveMetrics</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">KOL</td>
+<td style="text-align: left;">alvin.sa.putra</td>
+<td style="text-align: left;">Edukasi SADARI/SADANIS</td>
+<td style="text-align: left;">General</td>
+<td style="text-align: right;">8,289</td>
+<td style="text-align: right;">16,272</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Direksi</td>
+<td style="text-align: left;">Caroline Riady</td>
+<td style="text-align: left;">Activation</td>
+<td style="text-align: left;">Langkah Merdeka Auction</td>
+<td style="text-align: right;">202</td>
+<td style="text-align: right;">59</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">KOL</td>
+<td style="text-align: left;">deayuanugraha</td>
+<td style="text-align: left;">Activation</td>
+<td style="text-align: left;">Langkah Merdeka Auction</td>
+<td style="text-align: right;">415</td>
+<td style="text-align: right;">54</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">KOL</td>
+<td style="text-align: left;">gayaaatri</td>
+<td style="text-align: left;">Info Screening</td>
+<td style="text-align: left;">Yogyakarta - Kuota Screening - Oktober 25</td>
+<td style="text-align: right;">185</td>
+<td style="text-align: right;">46</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Direksi</td>
+<td style="text-align: left;">sitinurtatarizki</td>
+<td style="text-align: left;">Event Report</td>
+<td style="text-align: left;">Yogyakarta - Oktober 25</td>
+<td style="text-align: right;">92</td>
+<td style="text-align: right;">26</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Artist</td>
+<td style="text-align: left;">paintedsister</td>
+<td style="text-align: left;">Activation</td>
+<td style="text-align: left;">Langkah Merdeka Auction</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Direksi</td>
+<td style="text-align: left;">David Utama</td>
+<td style="text-align: left;">Activation</td>
+<td style="text-align: left;">Langkah Merdeka Auction</td>
+<td style="text-align: right;">58</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">KOL</td>
+<td style="text-align: left;">jenniferrnatalie</td>
+<td style="text-align: left;">Activation</td>
+<td style="text-align: left;">Langkah Merdeka Auction</td>
+<td style="text-align: right;">815</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Artist</td>
+<td style="text-align: left;">rizkyalison</td>
+<td style="text-align: left;">Activation</td>
+<td style="text-align: left;">Langkah Merdeka Auction</td>
+<td style="text-align: right;">309</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">KOL</td>
+<td style="text-align: left;">mainbarengdevarsya</td>
+<td style="text-align: left;">Testimonial</td>
+<td style="text-align: left;">AdventureFamz</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">KOL</td>
+<td style="text-align: left;">manggala_km</td>
+<td style="text-align: left;">Event Report</td>
+<td style="text-align: left;">Yogyakarta - Oktober 25</td>
+<td style="text-align: right;">105</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><br>Data berikut adalah <i>engagement boost</i> bagi Selangkah, karena angka dari tabel-tabel sebelumnya tidak termasuk konten yang menampilkan beberapa figur di atas. Sesuai dengan Niche KOL, konten dr.Alvin Saputra berhasil menjadi <i>outlier</i> (yang beda sendiri) baik untuk ClassicMetrics dan PurposiveMetrics. Publik terhibur sekaligus merasa jelas karena belum ada konten edukasi SADARI/SADANIS yang se-detail itu.</p>
+<p>Untuk KOL lainnya, performance lebih cenderung untuk like ketimbang save+share. Tapi saya rasa hal tersebut cukup wajar karena dalam isi konten para <i>featured people</i> ini, hook, body, dan key message untuk edukasi atau informasi yang mendorong audiens untuk save dan share belum cukup terstruktur.</p>
+</section>
+<section id="activity-tractions-lovepink" class="level1">
+<h1>Activity Tractions: Lovepink</h1>
+<p>Berikut adalah aktivitas yang dilakukan Lovepink di Instagram. Secara garis besar, strategi (dan angle yang dimainkan) Lovepink untuk konten-konten edukatif sangat baik dan bisa kita adaptasi. Untuk niche lainnya, yang dilakukan Lovepink cukup <i>mahal</i> dan terkesan high-end. Saya hanya akan mengeluarkan semua angka saja, dan sepertinya temuan ini menarik untuk didiskusikan, setelah atau pada saat presentasi deck.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show Code</summary>
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>educational_lvp <span class="ot">&lt;-</span> </span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>temp_lovepink <span class="sc">%&gt;%</span> <span class="fu">filter</span>(ContentNiche <span class="sc">%in%</span> <span class="st">"Educational"</span>) <span class="sc">%&gt;%</span> <span class="fu">group_by</span>(ContentNiche, Featured) <span class="sc">%&gt;%</span> <span class="fu">summarise</span>(<span class="at">Classic_Engagement =</span> <span class="fu">sum</span>(Classic_Engagement), <span class="at">Purposive_Engagement =</span> <span class="fu">sum</span>(Purposive_Engagement)) <span class="sc">%&gt;%</span> <span class="fu">arrange</span>(<span class="fu">desc</span>(Purposive_Engagement))<span class="sc">%&gt;%</span> <span class="fu">rename</span>(<span class="at">PurposiveMetrics =</span> Purposive_Engagement, <span class="at">ClassicMetrics =</span> Classic_Engagement) </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+</div>
+<section id="niche-1-educational" class="level3">
+<h3 class="anchored" data-anchor-id="niche-1-educational">Niche 1: Educational</h3>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 45%">
+<col style="width: 18%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">ContentNiche</th>
+<th style="text-align: left;">Featured</th>
+<th style="text-align: right;">ClassicMetrics</th>
+<th style="text-align: right;">PurposiveMetrics</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Educational</td>
+<td style="text-align: left;">Menopause Dini</td>
+<td style="text-align: right;">477</td>
+<td style="text-align: right;">82</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Educational</td>
+<td style="text-align: left;">Cancer Survivorship Phase</td>
+<td style="text-align: right;">361</td>
+<td style="text-align: right;">56</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Educational</td>
+<td style="text-align: left;">SADARI</td>
+<td style="text-align: right;">142</td>
+<td style="text-align: right;">56</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Educational</td>
+<td style="text-align: left;">Hidup Setelah Kanker</td>
+<td style="text-align: right;">239</td>
+<td style="text-align: right;">52</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Educational</td>
+<td style="text-align: left;">Terlambat Mengenali Kanker Payudara</td>
+<td style="text-align: right;">196</td>
+<td style="text-align: right;">40</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Educational</td>
+<td style="text-align: left;">Mitos/Fakta</td>
+<td style="text-align: right;">160</td>
+<td style="text-align: right;">36</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Educational</td>
+<td style="text-align: left;">Tanda-tanda Gejala</td>
+<td style="text-align: right;">99</td>
+<td style="text-align: right;">35</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Educational</td>
+<td style="text-align: left;">Aktivitas Fisik</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">22</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Educational</td>
+<td style="text-align: left;">3 Pilar Utama Kanker Payudara</td>
+<td style="text-align: right;">185</td>
+<td style="text-align: right;">21</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Educational</td>
+<td style="text-align: left;">Getting Back to Work After Medication</td>
+<td style="text-align: right;">127</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Educational</td>
+<td style="text-align: left;">Merawat tubuh selama pengobatan</td>
+<td style="text-align: right;">216</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Educational</td>
+<td style="text-align: left;">Sunbathing Treatment</td>
+<td style="text-align: right;">95</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Educational</td>
+<td style="text-align: left;">Risiko Kanker Payudara</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">11</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show Code</summary>
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>activation_lvp <span class="ot">&lt;-</span> </span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>temp_lovepink <span class="sc">%&gt;%</span> <span class="fu">filter</span>(ContentNiche <span class="sc">%in%</span> <span class="st">"Activation"</span>) <span class="sc">%&gt;%</span> <span class="fu">group_by</span>(ContentNiche, Featured) <span class="sc">%&gt;%</span> <span class="fu">summarise</span>(<span class="at">Classic_Engagement =</span> <span class="fu">sum</span>(Classic_Engagement), <span class="at">Purposive_Engagement =</span> <span class="fu">sum</span>(Purposive_Engagement)) <span class="sc">%&gt;%</span> <span class="fu">arrange</span>(<span class="fu">desc</span>(Purposive_Engagement)) <span class="sc">%&gt;%</span> <span class="fu">rename</span>(<span class="at">PurposiveMetrics =</span> Purposive_Engagement, <span class="at">ClassicMetrics =</span> Classic_Engagement) </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+</div>
+</section>
+<section id="niche-2-activation" class="level3">
+<h3 class="anchored" data-anchor-id="niche-2-activation">Niche 2: Activation</h3>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 17%">
+<col style="width: 38%">
+<col style="width: 20%">
+<col style="width: 23%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">ContentNiche</th>
+<th style="text-align: left;">Featured</th>
+<th style="text-align: right;">ClassicMetrics</th>
+<th style="text-align: right;">PurposiveMetrics</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Activation</td>
+<td style="text-align: left;">Pinksta Live</td>
+<td style="text-align: right;">2,792</td>
+<td style="text-align: right;">129</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Activation</td>
+<td style="text-align: left;">She The Forum</td>
+<td style="text-align: right;">1,098</td>
+<td style="text-align: right;">79</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Activation</td>
+<td style="text-align: left;">Pink Story</td>
+<td style="text-align: right;">803</td>
+<td style="text-align: right;">72</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Activation</td>
+<td style="text-align: left;">Survivor&amp;Warriors Gathering</td>
+<td style="text-align: right;">1,880</td>
+<td style="text-align: right;">46</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Activation</td>
+<td style="text-align: left;">Survivor</td>
+<td style="text-align: right;">421</td>
+<td style="text-align: right;">22</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Activation</td>
+<td style="text-align: left;">Pink Talk</td>
+<td style="text-align: right;">254</td>
+<td style="text-align: right;">5</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show Code</summary>
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>movement_lvp <span class="ot">&lt;-</span> </span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>temp_lovepink <span class="sc">%&gt;%</span> <span class="fu">filter</span>(ContentNiche <span class="sc">%in%</span> <span class="st">"Movement Highlight"</span>) <span class="sc">%&gt;%</span> <span class="fu">group_by</span>(ContentNiche, Featured) <span class="sc">%&gt;%</span> <span class="fu">summarise</span>(<span class="at">Classic_Engagement =</span> <span class="fu">sum</span>(Classic_Engagement), <span class="at">Purposive_Engagement =</span> <span class="fu">sum</span>(Purposive_Engagement)) <span class="sc">%&gt;%</span> <span class="fu">arrange</span>(<span class="fu">desc</span>(Purposive_Engagement)) <span class="sc">%&gt;%</span> <span class="fu">rename</span>(<span class="at">PurposiveMetrics =</span> Purposive_Engagement, <span class="at">ClassicMetrics =</span> Classic_Engagement) </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+</div>
+</section>
+<section id="niche-3-movement-highlight" class="level3">
+<h3 class="anchored" data-anchor-id="niche-3-movement-highlight">Niche 3: Movement Highlight</h3>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 25%">
+<col style="width: 22%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">ContentNiche</th>
+<th style="text-align: left;">Featured</th>
+<th style="text-align: right;">ClassicMetrics</th>
+<th style="text-align: right;">PurposiveMetrics</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Movement Highlight</td>
+<td style="text-align: left;">World Cancer Day</td>
+<td style="text-align: right;">471</td>
+<td style="text-align: right;">104</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Movement Highlight</td>
+<td style="text-align: left;">Gimmicks</td>
+<td style="text-align: right;">769</td>
+<td style="text-align: right;">52</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Movement Highlight</td>
+<td style="text-align: left;">How-To</td>
+<td style="text-align: right;">151</td>
+<td style="text-align: right;">27</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Movement Highlight</td>
+<td style="text-align: left;">Hari Kartini</td>
+<td style="text-align: right;">486</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Movement Highlight</td>
+<td style="text-align: left;">Buka Bersama</td>
+<td style="text-align: right;">137</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Movement Highlight</td>
+<td style="text-align: left;">Ulang Tahun</td>
+<td style="text-align: right;">243</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Movement Highlight</td>
+<td style="text-align: left;">New Year</td>
+<td style="text-align: right;">400</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Movement Highlight</td>
+<td style="text-align: left;">Merchandise</td>
+<td style="text-align: right;">101</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Movement Highlight</td>
+<td style="text-align: left;">Founders</td>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show Code</summary>
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>storigimik_lvp <span class="ot">&lt;-</span> </span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>temp_lovepink <span class="sc">%&gt;%</span> <span class="fu">filter</span>(ContentNiche <span class="sc">%in%</span> <span class="st">"Story Gimmick"</span>) <span class="sc">%&gt;%</span> <span class="fu">group_by</span>(ContentNiche, Featured) <span class="sc">%&gt;%</span> <span class="fu">summarise</span>(<span class="at">Classic_Engagement =</span> <span class="fu">sum</span>(Classic_Engagement), <span class="at">Purposive_Engagement =</span> <span class="fu">sum</span>(Purposive_Engagement)) <span class="sc">%&gt;%</span> <span class="fu">arrange</span>(<span class="fu">desc</span>(Purposive_Engagement)) <span class="sc">%&gt;%</span> <span class="fu">rename</span>(<span class="at">PurposiveMetrics =</span> Purposive_Engagement, <span class="at">ClassicMetrics =</span> Classic_Engagement) </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+</div>
+</section>
+<section id="niche-4-story-gimmick" class="level3">
+<h3 class="anchored" data-anchor-id="niche-4-story-gimmick">Niche 4: Story Gimmick</h3>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">ContentNiche</th>
+<th style="text-align: left;">Featured</th>
+<th style="text-align: right;">ClassicMetrics</th>
+<th style="text-align: right;">PurposiveMetrics</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Story Gimmick</td>
+<td style="text-align: left;">Hari Kartini</td>
+<td style="text-align: right;">384</td>
+<td style="text-align: right;">59</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Story Gimmick</td>
+<td style="text-align: left;">Hidup Setelah Kanker</td>
+<td style="text-align: right;">241</td>
+<td style="text-align: right;">39</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Story Gimmick</td>
+<td style="text-align: left;">Survivor’s POV</td>
+<td style="text-align: right;">121</td>
+<td style="text-align: right;">23</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Story Gimmick</td>
+<td style="text-align: left;">Psychology</td>
+<td style="text-align: right;">222</td>
+<td style="text-align: right;">22</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Story Gimmick</td>
+<td style="text-align: left;">Menopause Dini</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Story Gimmick</td>
+<td style="text-align: left;">Single Mom Survivor</td>
+<td style="text-align: right;">112</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Story Gimmick</td>
+<td style="text-align: left;">Double Burden</td>
+<td style="text-align: right;">86</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Story Gimmick</td>
+<td style="text-align: left;">Valentine’s Day</td>
+<td style="text-align: right;">102</td>
+<td style="text-align: right;">7</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show Code</summary>
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>screening_lvp <span class="ot">&lt;-</span> </span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>temp_lovepink <span class="sc">%&gt;%</span> <span class="fu">filter</span>(ContentNiche <span class="sc">%in%</span> <span class="st">"Screening"</span>) <span class="sc">%&gt;%</span> <span class="fu">group_by</span>(ContentNiche, Featured) <span class="sc">%&gt;%</span> <span class="fu">summarise</span>(<span class="at">Classic_Engagement =</span> <span class="fu">sum</span>(Classic_Engagement), <span class="at">Purposive_Engagement =</span> <span class="fu">sum</span>(Purposive_Engagement)) <span class="sc">%&gt;%</span> <span class="fu">arrange</span>(<span class="fu">desc</span>(Purposive_Engagement)) <span class="sc">%&gt;%</span> <span class="fu">rename</span>(<span class="at">PurposiveMetrics =</span> Purposive_Engagement, <span class="at">ClassicMetrics =</span> Classic_Engagement) </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+</div>
+</section>
+<section id="niche-6-screening" class="level3">
+<h3 class="anchored" data-anchor-id="niche-6-screening">Niche 6: Screening</h3>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">ContentNiche</th>
+<th style="text-align: left;">Featured</th>
+<th style="text-align: right;">ClassicMetrics</th>
+<th style="text-align: right;">PurposiveMetrics</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Screening</td>
+<td style="text-align: left;">10.000 Screening</td>
+<td style="text-align: right;">82</td>
+<td style="text-align: right;">14</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</section>
+<section id="encore-inspection-tool" class="level1">
+<h1>Encore: Inspection Tool</h1>
+<section id="selangkah" class="level2">
+<h2 class="anchored" data-anchor-id="selangkah">Selangkah</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-14afb8aeee9b17b781cf" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-14afb8aeee9b17b781cf">{"x":{"visdat":{"4d12a3fbb20":["function () ","plotlyVisDat"]},"cur_data":"4d12a3fbb20","attrs":{"4d12a3fbb20":{"x":{},"y":{},"text":{},"color":{},"colors":"Set1","alpha_stroke":1,"sizes":[10,100],"spans":[1,20]}},"layout":{"margin":{"b":40,"l":60,"t":25,"r":10},"xaxis":{"domain":[0,1],"automargin":true,"title":"ClassicMetrics"},"yaxis":{"domain":[0,1],"automargin":true,"title":"PurposiveMetrics"},"hovermode":"closest","showlegend":true},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"x":[27,55,103,10,18,9,2,6,7,10,26,17,7,17,278,18,18,68,20,193,8,16,28,40],"y":[11,9,25,0,6,18,0,4,4,5,3,1,1,6,20,14,12,81,9,22,11,7,13,3],"text":["Content No:  23 <br /> Host:  satkaara_pr <br /> HealthTalk","Content No:  44 <br /> Host:  selangkahbysiloam <br /> Langkah Merdeka Auction","Content No:  48 <br /> Host:  selangkahbysiloam <br /> Langkah Merdeka Auction","Content No:  49 <br /> Host:  selangkahbysiloam <br /> Langkah Merdeka Auction","Content No:  50 <br /> Host:  selangkahbysiloam <br /> Langkah Merdeka Auction","Content No:  51 <br /> Host:  selangkahbysiloam <br /> Langkah Merdeka Auction","Content No:  52 <br /> Host:  selangkahbysiloam <br /> Langkah Merdeka Auction","Content No:  53 <br /> Host:  selangkahbysiloam <br /> Langkah Merdeka Auction","Content No:  54 <br /> Host:  selangkahbysiloam <br /> Langkah Merdeka Auction","Content No:  55 <br /> Host:  selangkahbysiloam <br /> Langkah Merdeka Auction","Content No:  56 <br /> Host:  selangkahbysiloam <br /> Langkah Merdeka Auction","Content No:  57 <br /> Host:  selangkahbysiloam <br /> Langkah Merdeka Auction","Content No:  58 <br /> Host:  selangkahbysiloam <br /> Langkah Merdeka Auction","Content No:  60 <br /> Host:  selangkahbysiloam <br /> Langkah Merdeka Auction","Content No:  64 <br /> Host:  selangkahbysiloam <br /> Langkah Merdeka Auction","Content No:  67 <br /> Host:  selangkahbysiloam <br /> Langkah Merdeka Auction","Content No:  70 <br /> Host:  selangkahbysiloam <br /> Langkah Merdeka Auction","Content No:  71 <br /> Host:  globalauction.asia <br /> Langkah Merdeka Auction","Content No:  72 <br /> Host:  selangkahbysiloam <br /> Langkah Merdeka Auction","Content No:  73 <br /> Host:  selangkahbysiloam <br /> Langkah Merdeka Auction","Content No:  74 <br /> Host:  selangkahbysiloam <br /> Langkah Merdeka Auction","Content No:  77 <br /> Host:  selangkahbysiloam <br /> Langkah Merdeka Auction","Content No:  82 <br /> Host:  siloamyogyakarta <br /> Jogja Fun Run","Content No:  90 <br /> Host:  siloamagora <br /> HealthTalk"],"type":"scatter","mode":"markers","name":"Activation","marker":{"color":"rgba(228,26,28,1)","line":{"color":"rgba(228,26,28,1)"}},"textfont":{"color":"rgba(228,26,28,1)"},"error_y":{"color":"rgba(228,26,28,1)"},"error_x":{"color":"rgba(228,26,28,1)"},"line":{"color":"rgba(228,26,28,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[51,63,41,51,50,26,62,67,154,83,85,87,88,72,119,115,306,221,26,58,47,69,93,11,27,94],"y":[9,2,3,8,5,8,5,51,18,16,18,24,18,14,2,0,4,17,1,0,3,7,5,3,3,28],"text":["Content No:  2 <br /> Host:  siloamsurabaya <br /> UNAIR","Content No:  3 <br /> Host:  rssiloamsentosa <br /> Bekasi","Content No:  4 <br /> Host:  pokja4_tp.pkkkotabekasi <br /> Bekasi","Content No:  5 <br /> Host:  rssiloamsentosa <br /> Bekasi","Content No:  6 <br /> Host:  puskesmas_pekayonjaya <br /> Bekasi","Content No:  8 <br /> Host:  puskesmas_jakasetia <br /> Bekasi","Content No:  12 <br /> Host:  rssiloamsentosa <br /> Bekasi","Content No:  20 <br /> Host:  siloamclinic <br /> Community Gathering Event Siloam Clinic","Content No:  24 <br /> Host:  selangkahbysiloam <br /> MURI Jogja","Content No:  30 <br /> Host:  selangkahbysiloam <br /> MURI Jogja","Content No:  31 <br /> Host:  siloamyogyakarta <br /> MURI Jogja","Content No:  39 <br /> Host:  selangkahbysiloam <br /> MURI Jogja","Content No:  40 <br /> Host:  selangkahbysiloam <br /> MURI Jogja","Content No:  43 <br /> Host:  siloamyogyakarta <br /> MURI Jogja","Content No:  79 <br /> Host:  indonesiapasti.id <br /> Lippo Cikarang","Content No:  80 <br /> Host:  indonesiapasti.id <br /> Lippo Cikarang","Content No:  83 <br /> Host:  dpisui <br /> DPIS UI","Content No:  85 <br /> Host:  livinginkai <br /> KAI","Content No:  87 <br /> Host:  radiologiuph <br /> Gereja St. Theresia BPN","Content No:  89 <br /> Host:  santatheresia_bpn <br /> Gereja St. Theresia BPN","Content No:  91 <br /> Host:  siloambalikpapan <br /> Gereja St. Theresia BPN","Content No:  92 <br /> Host:  siloamjogjaonkologi <br /> Yogyakarta - April 2025","Content No:  93 <br /> Host:  siloamyogyakarta <br /> Yogyakarta - April 2025","Content No:  95 <br /> Host:  selangkahbysiloam <br /> PIA Ardhya Garini","Content No:  96 <br /> Host:  radiologiuph <br /> Rumpin, Bogor","Content No:  97 <br /> Host:  siloampalangkaraya <br /> Palangkaraya"],"type":"scatter","mode":"markers","name":"Event Report","marker":{"color":"rgba(55,126,184,1)","line":{"color":"rgba(55,126,184,1)"}},"textfont":{"color":"rgba(55,126,184,1)"},"error_y":{"color":"rgba(55,126,184,1)"},"error_x":{"color":"rgba(55,126,184,1)"},"line":{"color":"rgba(55,126,184,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[687],"y":[10],"text":"Content No:  59 <br /> Host:  siloamhospitals <br /> NA","type":"scatter","mode":"markers","name":"HMA Award","marker":{"color":"rgba(77,175,74,1)","line":{"color":"rgba(77,175,74,1)"}},"textfont":{"color":"rgba(77,175,74,1)"},"error_y":{"color":"rgba(77,175,74,1)"},"error_x":{"color":"rgba(77,175,74,1)"},"line":{"color":"rgba(77,175,74,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[26,72,14,179,172,40,50,13,120,99,584,294,5737,49,38,826,28],"y":[20,27,1,220,148,8,11,5,121,31,580,378,7438,11,1,36,18],"text":["Content No:  1 <br /> Host:  selangkahbysiloam <br /> Purwakarta","Content No:  7 <br /> Host:  selangkahbysiloam <br /> Bekasi - 2026","Content No:  10 <br /> Host:  selangkahbysiloam <br /> Bekasi - 2026","Content No:  11 <br /> Host:  selangkahbysiloam <br /> Bekasi - 2026","Content No:  13 <br /> Host:  puskesmas_jakasetia <br /> Puskesmas Jakasetia","Content No:  14 <br /> Host:  selangkahbysiloam <br /> Puskesmas Jakasetia","Content No:  15 <br /> Host:  siloamyogyakarta <br /> Yogyakarta - April 2026","Content No:  17 <br /> Host:  selangkahbysiloam <br /> Bekasi - 2026","Content No:  18 <br /> Host:  inisanurposta <br /> Alumni Santa Ursula Pos","Content No:  27 <br /> Host:  kgsb_id <br /> KGSB","Content No:  36 <br /> Host:  selangkahbysiloam <br /> Yogyakarta - Cara Screening - Oktober 25","Content No:  45 <br /> Host:  selangkahbysiloam <br /> Yogyakarta - Kuota Screening - Oktober 25","Content No:  47 <br /> Host:  selangkahbysiloam <br /> Yogyakarta - Oktober 25","Content No:  69 <br /> Host:  rs.grahasehat <br /> RS Graha Sehat","Content No:  75 <br /> Host:  rsusyubbanulwathon <br /> RSU Syubbanulwathon","Content No:  84 <br /> Host:  dpisui <br /> DPIS UI","Content No:  86 <br /> Host:  selangkahbysiloam <br /> General - Cara Screening"],"type":"scatter","mode":"markers","name":"Info Screening","marker":{"color":"rgba(152,78,163,1)","line":{"color":"rgba(152,78,163,1)"}},"textfont":{"color":"rgba(152,78,163,1)"},"error_y":{"color":"rgba(152,78,163,1)"},"error_x":{"color":"rgba(152,78,163,1)"},"line":{"color":"rgba(152,78,163,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[38,50,23,17,120,23],"y":[4,0,0,2,1,1],"text":["Content No:  22 <br /> Host:  siloammanado <br /> NA","Content No:  28 <br /> Host:  alasiloam <br /> NA","Content No:  38 <br /> Host:  kgsb_id <br /> NA","Content No:  81 <br /> Host:  siloamhospitalsbangka <br /> NA","Content No:  88 <br /> Host:  selangkahbysiloam <br /> NA","Content No:  98 <br /> Host:  selangkahbysiloam <br /> NA"],"type":"scatter","mode":"markers","name":"Movement Highlight","marker":{"color":"rgba(255,127,0,1)","line":{"color":"rgba(255,127,0,1)"}},"textfont":{"color":"rgba(255,127,0,1)"},"error_y":{"color":"rgba(255,127,0,1)"},"error_x":{"color":"rgba(255,127,0,1)"},"line":{"color":"rgba(255,127,0,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[260,23,21,39,6,8,9,70,16],"y":[73,4,1,17,0,1,0,5,1],"text":["Content No:  16 <br /> Host:  siloamyogyakarta <br /> Yogyakarta - April 2026","Content No:  32 <br /> Host:  selangkahbysiloam <br /> Yogyakarta - Oktober 25","Content No:  34 <br /> Host:  selangkahbysiloam <br /> Yogyakarta - Oktober 25","Content No:  35 <br /> Host:  selangkahbysiloam <br /> Yogyakarta - Oktober 25","Content No:  76 <br /> Host:  selangkahbysiloam <br /> GENERAL - Ibu Lydia","Content No:  78 <br /> Host:  selangkahbysiloam <br /> GENERAL - Ibu Widarmi","Content No:  94 <br /> Host:  selangkahbysiloam <br /> PIA Ardhya Garini","Content No:  99 <br /> Host:  siloambekasitimur <br /> Bekasi Timur - Ibu Vivi","Content No:  100 <br /> Host:  selangkahbysiloam <br /> Healthtalk - Siloam Mampang"],"type":"scatter","mode":"markers","name":"Testimonial","marker":{"color":"rgba(255,255,51,1)","line":{"color":"rgba(255,255,51,1)"}},"textfont":{"color":"rgba(255,255,51,1)"},"error_y":{"color":"rgba(255,255,51,1)"},"error_x":{"color":"rgba(255,255,51,1)"},"line":{"color":"rgba(255,255,51,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[25,13],"y":[7,1],"text":["Content No:  19 <br /> Host:  selangkahbysiloam <br /> NA","Content No:  21 <br /> Host:  selangkahbysiloam <br /> NA"],"type":"scatter","mode":"markers","name":"Year-End Post","marker":{"color":"rgba(166,86,40,1)","line":{"color":"rgba(166,86,40,1)"}},"textfont":{"color":"rgba(166,86,40,1)"},"error_y":{"color":"rgba(166,86,40,1)"},"error_x":{"color":"rgba(166,86,40,1)"},"line":{"color":"rgba(166,86,40,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<section id="inspection-table-selangkah" class="level4">
+<h4 class="anchored" data-anchor-id="inspection-table-selangkah">Inspection Table: Selangkah</h4>
+<div class="cell">
+<div class="cell-output-display">
+<div class="datatables html-widget html-fill-item" id="htmlwidget-0af23bb96417141bfdb7" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-0af23bb96417141bfdb7">{"x":{"filter":"top","vertical":false,"filterHTML":"<tr>\n  <td data-type=\"character\" style=\"vertical-align: top;\">\n    <div class=\"form-group has-feedback\" style=\"margin-bottom: auto;\">\n      <input type=\"search\" placeholder=\"All\" class=\"form-control\" style=\"width: 100%;\"/>\n      <span class=\"glyphicon glyphicon-remove-circle form-control-feedback\"><\/span>\n    <\/div>\n  <\/td>\n  <td data-type=\"character\" style=\"vertical-align: top;\">\n    <div class=\"form-group has-feedback\" style=\"margin-bottom: auto;\">\n      <input type=\"search\" placeholder=\"All\" class=\"form-control\" style=\"width: 100%;\"/>\n      <span class=\"glyphicon glyphicon-remove-circle form-control-feedback\"><\/span>\n    <\/div>\n  <\/td>\n  <td data-type=\"character\" style=\"vertical-align: top;\">\n    <div class=\"form-group has-feedback\" style=\"margin-bottom: auto;\">\n      <input type=\"search\" placeholder=\"All\" class=\"form-control\" style=\"width: 100%;\"/>\n      <span class=\"glyphicon glyphicon-remove-circle form-control-feedback\"><\/span>\n    <\/div>\n  <\/td>\n  <td data-type=\"character\" style=\"vertical-align: top;\">\n    <div class=\"form-group has-feedback\" style=\"margin-bottom: auto;\">\n      <input type=\"search\" placeholder=\"All\" class=\"form-control\" style=\"width: 100%;\"/>\n      <span class=\"glyphicon glyphicon-remove-circle form-control-feedback\"><\/span>\n    <\/div>\n  <\/td>\n  <td data-type=\"integer\" style=\"vertical-align: top;\">\n    <div class=\"form-group has-feedback\" style=\"margin-bottom: auto;\">\n      <input type=\"search\" placeholder=\"All\" class=\"form-control\" style=\"width: 100%;\"/>\n      <span class=\"glyphicon glyphicon-remove-circle form-control-feedback\"><\/span>\n    <\/div>\n    <div style=\"display: none;position: absolute;width: 200px;opacity: 1\">\n      <div data-min=\"2\" data-max=\"5737\"><\/div>\n      <span style=\"float: left;\"><\/span>\n      <span style=\"float: right;\"><\/span>\n    <\/div>\n  <\/td>\n  <td data-type=\"integer\" style=\"vertical-align: top;\">\n    <div class=\"form-group has-feedback\" style=\"margin-bottom: auto;\">\n      <input type=\"search\" placeholder=\"All\" class=\"form-control\" style=\"width: 100%;\"/>\n      <span class=\"glyphicon glyphicon-remove-circle form-control-feedback\"><\/span>\n    <\/div>\n    <div style=\"display: none;position: absolute;width: 200px;opacity: 1\">\n      <div data-min=\"0\" data-max=\"7438\"><\/div>\n      <span style=\"float: left;\"><\/span>\n      <span style=\"float: right;\"><\/span>\n    <\/div>\n  <\/td>\n  <td data-type=\"character\" style=\"vertical-align: top;\">\n    <div class=\"form-group has-feedback\" style=\"margin-bottom: auto;\">\n      <input type=\"search\" placeholder=\"All\" class=\"form-control\" style=\"width: 100%;\"/>\n      <span class=\"glyphicon glyphicon-remove-circle form-control-feedback\"><\/span>\n    <\/div>\n  <\/td>\n<\/tr>","data":[["1","2","3","4","5","6","7","8","10","11","12","13","14","15","16","17","18","19","20","21","22","23","24","27","28","30","31","32","34","35","36","38","39","40","43","44","45","47","48","49","50","51","52","53","54","55","56","57","58","59","60","64","67","69","70","71","72","73","74","75","76","77","78","79","80","81","82","83","84","85","86","87","88","89","90","91","92","93","94","95","96","97","98","99","100"],["selangkahbysiloam","siloamsurabaya","rssiloamsentosa","pokja4_tp.pkkkotabekasi","rssiloamsentosa","puskesmas_pekayonjaya","selangkahbysiloam","puskesmas_jakasetia","selangkahbysiloam","selangkahbysiloam","rssiloamsentosa","puskesmas_jakasetia","selangkahbysiloam","siloamyogyakarta","siloamyogyakarta","selangkahbysiloam","inisanurposta","selangkahbysiloam","siloamclinic","selangkahbysiloam","siloammanado","satkaara_pr","selangkahbysiloam","kgsb_id","alasiloam","selangkahbysiloam","siloamyogyakarta","selangkahbysiloam","selangkahbysiloam","selangkahbysiloam","selangkahbysiloam","kgsb_id","selangkahbysiloam","selangkahbysiloam","siloamyogyakarta","selangkahbysiloam","selangkahbysiloam","selangkahbysiloam","selangkahbysiloam","selangkahbysiloam","selangkahbysiloam","selangkahbysiloam","selangkahbysiloam","selangkahbysiloam","selangkahbysiloam","selangkahbysiloam","selangkahbysiloam","selangkahbysiloam","selangkahbysiloam","siloamhospitals","selangkahbysiloam","selangkahbysiloam","selangkahbysiloam","rs.grahasehat","selangkahbysiloam","globalauction.asia","selangkahbysiloam","selangkahbysiloam","selangkahbysiloam","rsusyubbanulwathon","selangkahbysiloam","selangkahbysiloam","selangkahbysiloam","indonesiapasti.id","indonesiapasti.id","siloamhospitalsbangka","siloamyogyakarta","dpisui","dpisui","livinginkai","selangkahbysiloam","radiologiuph","selangkahbysiloam","santatheresia_bpn","siloamagora","siloambalikpapan","siloamjogjaonkologi","siloamyogyakarta","selangkahbysiloam","selangkahbysiloam","radiologiuph","siloampalangkaraya","selangkahbysiloam","siloambekasitimur","selangkahbysiloam"],["Info Screening","Event Report","Event Report","Event Report","Event Report","Event Report","Info Screening","Event Report","Info Screening","Info Screening","Event Report","Info Screening","Info Screening","Info Screening","Testimonial","Info Screening","Info Screening","Year-End Post","Event Report","Year-End Post","Movement Highlight","Activation","Event Report","Info Screening","Movement Highlight","Event Report","Event Report","Testimonial","Testimonial","Testimonial","Info Screening","Movement Highlight","Event Report","Event Report","Event Report","Activation","Info Screening","Info Screening","Activation","Activation","Activation","Activation","Activation","Activation","Activation","Activation","Activation","Activation","Activation","HMA Award","Activation","Activation","Activation","Info Screening","Activation","Activation","Activation","Activation","Activation","Info Screening","Testimonial","Activation","Testimonial","Event Report","Event Report","Movement Highlight","Activation","Event Report","Info Screening","Event Report","Info Screening","Event Report","Movement Highlight","Event Report","Activation","Event Report","Event Report","Event Report","Testimonial","Event Report","Event Report","Event Report","Movement Highlight","Testimonial","Testimonial"],["Purwakarta","UNAIR","Bekasi","Bekasi","Bekasi","Bekasi","Bekasi - 2026","Bekasi","Bekasi - 2026","Bekasi - 2026","Bekasi","Puskesmas Jakasetia","Puskesmas Jakasetia","Yogyakarta - April 2026","Yogyakarta - April 2026","Bekasi - 2026","Alumni Santa Ursula Pos",null,"Community Gathering Event Siloam Clinic",null,null,"HealthTalk","MURI Jogja","KGSB",null,"MURI Jogja","MURI Jogja","Yogyakarta - Oktober 25","Yogyakarta - Oktober 25","Yogyakarta - Oktober 25","Yogyakarta - Cara Screening - Oktober 25",null,"MURI Jogja","MURI Jogja","MURI Jogja","Langkah Merdeka Auction","Yogyakarta - Kuota Screening - Oktober 25","Yogyakarta - Oktober 25","Langkah Merdeka Auction","Langkah Merdeka Auction","Langkah Merdeka Auction","Langkah Merdeka Auction","Langkah Merdeka Auction","Langkah Merdeka Auction","Langkah Merdeka Auction","Langkah Merdeka Auction","Langkah Merdeka Auction","Langkah Merdeka Auction","Langkah Merdeka Auction",null,"Langkah Merdeka Auction","Langkah Merdeka Auction","Langkah Merdeka Auction","RS Graha Sehat","Langkah Merdeka Auction","Langkah Merdeka Auction","Langkah Merdeka Auction","Langkah Merdeka Auction","Langkah Merdeka Auction","RSU Syubbanulwathon","GENERAL - Ibu Lydia","Langkah Merdeka Auction","GENERAL - Ibu Widarmi","Lippo Cikarang","Lippo Cikarang",null,"Jogja Fun Run","DPIS UI","DPIS UI","KAI","General - Cara Screening","Gereja St. Theresia BPN",null,"Gereja St. Theresia BPN","HealthTalk","Gereja St. Theresia BPN","Yogyakarta - April 2025","Yogyakarta - April 2025","PIA Ardhya Garini","PIA Ardhya Garini","Rumpin, Bogor","Palangkaraya",null,"Bekasi Timur - Ibu Vivi","Healthtalk - Siloam Mampang"],[26,51,63,41,51,50,72,26,14,179,62,172,40,50,260,13,120,25,67,13,38,27,154,99,50,83,85,23,21,39,584,23,87,88,72,55,294,5737,103,10,18,9,2,6,7,10,26,17,7,687,17,278,18,49,18,68,20,193,8,38,6,16,8,119,115,17,28,306,826,221,28,26,120,58,40,47,69,93,9,11,27,94,23,70,16],[20,9,2,3,8,5,27,8,1,220,5,148,8,11,73,5,121,7,51,1,4,11,18,31,0,16,18,4,1,17,580,0,24,18,14,9,378,7438,25,0,6,18,0,4,4,5,3,1,1,10,6,20,14,11,12,81,9,22,11,1,0,7,1,2,0,2,13,4,36,17,18,1,1,0,3,3,7,5,0,3,3,28,1,5,1],["<a href=\"https://www.instagram.com/reel/DZWa1zcONLV/?igsh=MTl1djdjd3B6M29nbA==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DYoOyaMRMIj/?igsh=MWFueGM5YmlqbnV0Zg==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DYO6KWYzfUC/?igsh=MWpwZnlzcXF4czc5ag==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DYKP5q-Jpxn/?igsh=MXg0dDk3cXdnOHJtYg==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DX9MX6wPIZh/?igsh=am5jdmdxYzJhN3hx\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DX83KR1pDtl/?igsh=cGN4NjdtZWE5NjF4\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DX01v3FmkHm/?igsh=c2Q1M25nYTQ1cXkw\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DXxgr_6yloM/?igsh=MWNpOWR6d2huOTdxaA==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DXgG8mxDpY_/?igsh=YjdpbXpoaHd2dDRu\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DXbnLwaDp4-/?igsh=ZnExbW5ldDF0NG02\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DXJqb9dD_Fp/?igsh=OG5uZTdrcndnN2hs\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DW8Ou44ju7N/?igsh=MXN3Njluczg2Nml2bw==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DW8I4hSjt38/?igsh=MXYzZjlnenJ5dWlsMQ==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DW5vCG-j21m/?igsh=bHM2ank1OWhueHA4\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DW3Qa5sDwD_/?igsh=MWphMmt1bmsxOWF0MQ==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DW0rG0Jjloh/?igsh=MW01ajZ5N3ZydzBx\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DWlqfIOkYwE/?igsh=ZGY2MW1tbmwwZ2Fl\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DTRXmHjgTN7/?igsh=ODRpOTJyZXRoejdp\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DSuWZ95jxKg/?igsh=MWp5OGVtMHRtaGMyMQ==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DSqovkAEm3-/?igsh=MWVxbW1iOGxhcjc3NQ==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DSbUho_EqET/?igsh=ZHhkcjM2ZXd6cjd0\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DRPCRH8Dw-O/?igsh=ZHI3c2Rzb2xwYWhz\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DQtI3I7iQwu/?igsh=d2tocnUybjFqa2Ex\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DQLtKBBEeDm/?igsh=aDVtenVtZzdueXQz\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DQJVwtjj6Ey/?igsh=MTAyZnpxeTdlcXpjeg==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DQDiszICd1Q/?igsh=NWQzaGFuYWRxaGJr\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DP_SzzQjML9/?igsh=Y3ZwNzhjdmxndXRq\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DP-LqD_kqoA/?igsh=MWw2djVwMGthM2luaQ%3D%3D\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DP8DK-wCWqx/?igsh=M2U3dzBzYnhmZTA3\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DP5PxGxifUy/?igsh=MWp5M2J2ZnRheDFuOA==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DP3kuUbieiB/?igsh=MW10aWUwdnIwOWlmcg==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DP2o9Z6k3c-/?igsh=ZnEwbHc5Ym85azA0\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DP08CnbiXYA/?igsh=cnJ6cDR3YWdzaXBo\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DPx2qfyCVxI/?igsh=MTk1OTVheGJmc2dzYQ==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DPv0MLmDwoP/?igsh=OHZ6YTRkb2xnOHox\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DPoIPKRiTdo/?igsh=bmEwcm03Y2lhbDAw\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DPV2kGziWC6/?igsh=MTRzMmgwNGRiZ3JweQ==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DPSk7eaCXsh/?igsh=MWFteXI0a29tbDR3eQ==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DPOPrsZCRrK/?igsh=bTBhbDZtM253bDRm\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DPNeV50CWC8/?igsh=ejNnd2lxMHZkdmI=\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DPK6XPciRVO/?igsh=MWk3dTljczFsZ25lZQ==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DPIUwsDCZKj/?igsh=MWM0bzh5Zjc5Z2N4OA==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DPFv8UCCcsy/?igsh=azZha2l3ZTg0N2o2\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DPDLK4WifwC/?igsh=MWg1cTZlbmZ3dHkxYg==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DPAmRssCaiL/?igsh=am14Ynd4cWJzZTlw\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DO-IV-HAU_P/?igsh=MWNoYzd1eG50Z2k3ZQ==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DO5u3YpCbZR/?igsh=aTNjZ2w2MXFkNjlu\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DOxiLP4iTVz/?igsh=MWRhZjNsem85anFhYw==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DOr_9A1CQfC/?igsh=MWRzemxuZTh2eXl1Mw==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DOgDJn6CWFN/?igsh=MWpxMnoxajdybjh5Nw==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DN7ugMUiaX6/?igsh=ZmtlbzdvdHBsdzk4\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DN0Sj25Uif2/?igsh=MXQ1cmhsc21jcWZ3Ng==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DNxKzu90uRE/?igsh=MTQ3aHdnMGZxMWd0ZA==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DNm9_OwRRzO/?igsh=dXZoZGk5d2xhMmV2\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DNh4zMIJR0p/?igsh=ZzdkNDk5ODlrNWQ=\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DNQDdlgyQo7/?igsh=MXh0enl0NzI3M214Mg==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DNPQBv2JHPt/?igsh=MW82bzcxb3d5amN2aw==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DNAth0zJt87/?igsh=ZmM0azBkbDFoNDg=\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DM7Or3eJanr/?igsh=MTZxaHozdzVmcmVlMw==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DMxIU7lPgr_/?igsh=MXhtbHY5Ynhkcjh6YQ==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DMuTJ9ppZP6/?igsh=amVydmk1d2J1OHps\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DMccocYpmGQ/?igsh=cmhvdDZtdXhkbjMz\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DME8GHBpmwK/?igsh=eXk4dXk2cWJrYjJh\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DL9p1EiTmMu/?igsh=dzlhb2ozbmIwMmFl\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DL7L6fwTStL/?igsh=MWhianZjbGdiNWM4ZQ==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DLzEvLGh44m/?igsh=MWNvNGNuNGd1ZmRhMQ==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DLwPiZIPv9L/?igsh=Mno5Zmd3ZGg5Nnl2\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DLjXcCSoP0h/?igsh=MjhxeDZ6ZGZscHZ1\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DLRoxAJybO0/?igsh=NGRoZTJzMGxhaHhl\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DLO-KiDpjfO/?igsh=ZTVxbDd2anJrbzF6\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DLHVbU_ydgW/?igsh=OG5wNTZteml1bGVh\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DLCQThVTuhL/?igsh=dmFqZWl1NTltdmwy\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DLCNb4cpMVq/?igsh=ejY4YnA2YzFxM3dz\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DLAK9LCPuBa/?igsh=anA0N294N3Y3OW92\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DK_nCtlBHj1/?igsh=MTN5MWo2MGJnMGhhdw==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DK_JVDjzNcj/?igsh=NWk1ODRsbjFwNjk2\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DJIm0lMTWlV/?igsh=eXBxeWQwbnhhbzBr\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DJAzv01SUiM/?igsh=MTF5d3J3cnkxNnN6Zg==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DI8QtUupeRC/?igsh=dGRnZjRiaGtpdzVq\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DI3Y-FXJdO-/?igsh=cjg2a3Nob21naTZ6\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DI1XO7zzgbQ/?igsh=MXQ0Y3R2cDdhNDRyZA==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DIz5CmIxTa0/?igsh=cWdmZ2dlZGJ1ZzVu\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DHnOXC_p35z/?igsh=MWkweHQxMDlyb3ZidQ==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DHK4lR4S2bi/?igsh=eWlyajZpbjVvOXZ5\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DG5Ld1cuTsk/?igsh=MTR0Z3J1NThzYnBiMw==\"target= \"_blank\">Open<\/a>"]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th>No<\/th>\n      <th>Host<\/th>\n      <th>Niche<\/th>\n      <th>Activity<\/th>\n      <th>ClassicMetrics<\/th>\n      <th>PurposiveMetrics<\/th>\n      <th>URL<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":5,"autoWidth":true,"dom":"tp","scrollX":true,"columnDefs":[{"className":"dt-right","targets":[4,5]},{"name":"No","targets":0},{"name":"Host","targets":1},{"name":"Niche","targets":2},{"name":"Activity","targets":3},{"name":"ClassicMetrics","targets":4},{"name":"PurposiveMetrics","targets":5},{"name":"URL","targets":6}],"order":[],"orderClasses":false,"orderCellsTop":true,"lengthMenu":[5,10,25,50,100]}},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</section>
+</section>
+<section id="lovepink" class="level2">
+<h2 class="anchored" data-anchor-id="lovepink">Lovepink</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-97f53378b4243fff13db" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-97f53378b4243fff13db">{"x":{"visdat":{"4d158b8aa3":["function () ","plotlyVisDat"]},"cur_data":"4d158b8aa3","attrs":{"4d158b8aa3":{"x":{},"y":{},"text":{},"color":{},"colors":"Set1","alpha_stroke":1,"sizes":[10,100],"spans":[1,20]}},"layout":{"margin":{"b":40,"l":60,"t":25,"r":10},"xaxis":{"domain":[0,1],"automargin":true,"title":"ClassicMetrics"},"yaxis":{"domain":[0,1],"automargin":true,"title":"PurposiveMetrics"},"hovermode":"closest","showlegend":true},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"x":[134,248,245,123,174,157,125,264,104,103,50,21,171,95,243,12,14,14,18,17,18,257,28,91,33,25,47,273,45,988,428,175,58,118,137,161,61,525,287,133,69,202,66,157,192,88,254],"y":[10,18,23,11,5,3,1,19,4,7,3,2,2,4,2,0,0,1,1,0,1,11,0,2,0,0,0,14,1,15,47,5,2,8,3,10,21,13,20,5,12,11,4,15,7,5,5],"text":["Content No:  1 <br /> Featured:  She The Forum <br />","Content No:  2 <br /> Featured:  She The Forum <br />","Content No:  3 <br /> Featured:  She The Forum <br />","Content No:  4 <br /> Featured:  She The Forum <br />","Content No:  6 <br /> Featured:  She The Forum <br />","Content No:  17 <br /> Featured:  Survivor <br />","Content No:  18 <br /> Featured:  Pinksta Live <br />","Content No:  19 <br /> Featured:  Survivor <br />","Content No:  23 <br /> Featured:  Pinksta Live <br />","Content No:  25 <br /> Featured:  She The Forum <br />","Content No:  26 <br /> Featured:  She The Forum <br />","Content No:  27 <br /> Featured:  She The Forum <br />","Content No:  28 <br /> Featured:  Pinksta Live <br />","Content No:  29 <br /> Featured:  Pinksta Live <br />","Content No:  30 <br /> Featured:  Pinksta Live <br />","Content No:  34 <br /> Featured:  Survivor&Warriors Gathering <br />","Content No:  35 <br /> Featured:  Survivor&Warriors Gathering <br />","Content No:  36 <br /> Featured:  Survivor&Warriors Gathering <br />","Content No:  37 <br /> Featured:  Survivor&Warriors Gathering <br />","Content No:  38 <br /> Featured:  Survivor&Warriors Gathering <br />","Content No:  39 <br /> Featured:  Survivor&Warriors Gathering <br />","Content No:  40 <br /> Featured:  Survivor&Warriors Gathering <br />","Content No:  41 <br /> Featured:  Survivor&Warriors Gathering <br />","Content No:  42 <br /> Featured:  Survivor&Warriors Gathering <br />","Content No:  43 <br /> Featured:  Survivor&Warriors Gathering <br />","Content No:  44 <br /> Featured:  Survivor&Warriors Gathering <br />","Content No:  45 <br /> Featured:  Survivor&Warriors Gathering <br />","Content No:  46 <br /> Featured:  Survivor&Warriors Gathering <br />","Content No:  47 <br /> Featured:  Survivor&Warriors Gathering <br />","Content No:  48 <br /> Featured:  Survivor&Warriors Gathering <br />","Content No:  52 <br /> Featured:  Pink Story <br />","Content No:  53 <br /> Featured:  Pinksta Live <br />","Content No:  54 <br /> Featured:  Pinksta Live <br />","Content No:  55 <br /> Featured:  Pinksta Live <br />","Content No:  56 <br /> Featured:  Pinksta Live <br />","Content No:  68 <br /> Featured:  Pinksta Live <br />","Content No:  69 <br /> Featured:  Pinksta Live <br />","Content No:  70 <br /> Featured:  Pinksta Live <br />","Content No:  74 <br /> Featured:  Pink Story <br />","Content No:  76 <br /> Featured:  Pinksta Live <br />","Content No:  77 <br /> Featured:  Pinksta Live <br />","Content No:  78 <br /> Featured:  Pinksta Live <br />","Content No:  92 <br /> Featured:  Pinksta Live <br />","Content No:  93 <br /> Featured:  Pinksta Live <br />","Content No:  94 <br /> Featured:  Pinksta Live <br />","Content No:  97 <br /> Featured:  Pink Story <br />","Content No:  99 <br /> Featured:  Pink Talk <br />"],"type":"scatter","mode":"markers","name":"Activation","marker":{"color":"rgba(228,26,28,1)","line":{"color":"rgba(228,26,28,1)"}},"textfont":{"color":"rgba(228,26,28,1)"},"error_y":{"color":"rgba(228,26,28,1)"},"error_x":{"color":"rgba(228,26,28,1)"},"line":{"color":"rgba(228,26,28,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[60,95,239,127,78,100,216,361,477,64,99,185,160,196],"y":[11,12,52,20,16,22,20,56,82,40,35,21,36,40],"text":["Content No:  21 <br /> Featured:  Risiko Kanker Payudara <br />","Content No:  50 <br /> Featured:  Sunbathing Treatment <br />","Content No:  57 <br /> Featured:  Hidup Setelah Kanker <br />","Content No:  58 <br /> Featured:  Getting Back to Work After Medication <br />","Content No:  63 <br /> Featured:  SADARI <br />","Content No:  64 <br /> Featured:  Aktivitas Fisik <br />","Content No:  67 <br /> Featured:  Merawat tubuh selama pengobatan <br />","Content No:  72 <br /> Featured:  Cancer Survivorship Phase <br />","Content No:  75 <br /> Featured:  Menopause Dini <br />","Content No:  80 <br /> Featured:  SADARI <br />","Content No:  86 <br /> Featured:  Tanda-tanda Gejala <br />","Content No:  87 <br /> Featured:  3 Pilar Utama Kanker Payudara <br />","Content No:  91 <br /> Featured:  Mitos/Fakta <br />","Content No:  96 <br /> Featured:  Terlambat Mengenali Kanker Payudara <br />"],"type":"scatter","mode":"markers","name":"Educational","marker":{"color":"rgba(55,126,184,1)","line":{"color":"rgba(55,126,184,1)"}},"textfont":{"color":"rgba(55,126,184,1)"},"error_y":{"color":"rgba(55,126,184,1)"},"error_x":{"color":"rgba(55,126,184,1)"},"line":{"color":"rgba(55,126,184,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[21,49,43,45,32,208,44,60,60],"y":[4,7,7,6,5,16,9,6,13],"text":["Content No:  20 <br /> Featured:  NA <br />","Content No:  22 <br /> Featured:  NA <br />","Content No:  33 <br /> Featured:  NA <br />","Content No:  61 <br /> Featured:  NA <br />","Content No:  66 <br /> Featured:  NA <br />","Content No:  71 <br /> Featured:  NA <br />","Content No:  81 <br /> Featured:  NA <br />","Content No:  82 <br /> Featured:  NA <br />","Content No:  95 <br /> Featured:  NA <br />"],"type":"scatter","mode":"markers","name":"Hari Raya","marker":{"color":"rgba(77,175,74,1)","line":{"color":"rgba(77,175,74,1)"}},"textfont":{"color":"rgba(77,175,74,1)"},"error_y":{"color":"rgba(77,175,74,1)"},"error_x":{"color":"rgba(77,175,74,1)"},"line":{"color":"rgba(77,175,74,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[243,147,72,81,46,50,38,73,56,77,128,151,101,137,129,486,298,173,306,94],"y":[13,7,17,3,2,1,0,6,2,4,3,27,6,15,10,18,97,7,6,3],"text":["Content No:  5 <br /> Featured:  Ulang Tahun <br />","Content No:  7 <br /> Featured:  Gimmicks <br />","Content No:  8 <br /> Featured:  Gimmicks <br />","Content No:  9 <br /> Featured:  Gimmicks <br />","Content No:  10 <br /> Featured:  Gimmicks <br />","Content No:  11 <br /> Featured:  Gimmicks <br />","Content No:  12 <br /> Featured:  Gimmicks <br />","Content No:  13 <br /> Featured:  Gimmicks <br />","Content No:  14 <br /> Featured:  Gimmicks <br />","Content No:  15 <br /> Featured:  Gimmicks <br />","Content No:  16 <br /> Featured:  Founders <br />","Content No:  59 <br /> Featured:  How-To <br />","Content No:  60 <br /> Featured:  Merchandise <br />","Content No:  73 <br /> Featured:  Buka Bersama <br />","Content No:  85 <br /> Featured:  Gimmicks <br />","Content No:  88 <br /> Featured:  Hari Kartini <br />","Content No:  89 <br /> Featured:  World Cancer Day <br />","Content No:  90 <br /> Featured:  World Cancer Day <br />","Content No:  98 <br /> Featured:  New Year <br />","Content No:  100 <br /> Featured:  New Year <br />"],"type":"scatter","mode":"markers","name":"Movement Highlight","marker":{"color":"rgba(152,78,163,1)","line":{"color":"rgba(152,78,163,1)"}},"textfont":{"color":"rgba(152,78,163,1)"},"error_y":{"color":"rgba(152,78,163,1)"},"error_x":{"color":"rgba(152,78,163,1)"},"line":{"color":"rgba(152,78,163,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[82],"y":[14],"text":"Content No:  32 <br /> Featured:  10.000 Screening <br />","type":"scatter","mode":"markers","name":"Screening","marker":{"color":"rgba(255,127,0,1)","line":{"color":"rgba(255,127,0,1)"}},"textfont":{"color":"rgba(255,127,0,1)"},"error_y":{"color":"rgba(255,127,0,1)"},"error_x":{"color":"rgba(255,127,0,1)"},"line":{"color":"rgba(255,127,0,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[112,86,90,384,222,241,121,102],"y":[13,12,17,59,22,39,23,7],"text":["Content No:  24 <br /> Featured:  Single Mom Survivor <br />","Content No:  31 <br /> Featured:  Double Burden <br />","Content No:  49 <br /> Featured:  Menopause Dini <br />","Content No:  51 <br /> Featured:  Hari Kartini <br />","Content No:  62 <br /> Featured:  Psychology <br />","Content No:  79 <br /> Featured:  Hidup Setelah Kanker <br />","Content No:  83 <br /> Featured:  Survivor's POV <br />","Content No:  84 <br /> Featured:  Valentine's Day <br />"],"type":"scatter","mode":"markers","name":"Story Gimmick","marker":{"color":"rgba(255,255,51,1)","line":{"color":"rgba(255,255,51,1)"}},"textfont":{"color":"rgba(255,255,51,1)"},"error_y":{"color":"rgba(255,255,51,1)"},"error_x":{"color":"rgba(255,255,51,1)"},"line":{"color":"rgba(255,255,51,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[195],"y":[10],"text":"Content No:  65 <br /> Featured:  Gimmicks <br />","type":"scatter","mode":"markers","name":"Trendjacking","marker":{"color":"rgba(166,86,40,1)","line":{"color":"rgba(166,86,40,1)"}},"textfont":{"color":"rgba(166,86,40,1)"},"error_y":{"color":"rgba(166,86,40,1)"},"error_x":{"color":"rgba(166,86,40,1)"},"line":{"color":"rgba(166,86,40,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<section id="inspection-table-lovepink" class="level4">
+<h4 class="anchored" data-anchor-id="inspection-table-lovepink">Inspection Table: Lovepink</h4>
+<div class="cell">
+<div class="cell-output-display">
+<div class="datatables html-widget html-fill-item" id="htmlwidget-8a54cc9378368d177f42" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-8a54cc9378368d177f42">{"x":{"filter":"top","vertical":false,"filterHTML":"<tr>\n  <td data-type=\"character\" style=\"vertical-align: top;\">\n    <div class=\"form-group has-feedback\" style=\"margin-bottom: auto;\">\n      <input type=\"search\" placeholder=\"All\" class=\"form-control\" style=\"width: 100%;\"/>\n      <span class=\"glyphicon glyphicon-remove-circle form-control-feedback\"><\/span>\n    <\/div>\n  <\/td>\n  <td data-type=\"character\" style=\"vertical-align: top;\">\n    <div class=\"form-group has-feedback\" style=\"margin-bottom: auto;\">\n      <input type=\"search\" placeholder=\"All\" class=\"form-control\" style=\"width: 100%;\"/>\n      <span class=\"glyphicon glyphicon-remove-circle form-control-feedback\"><\/span>\n    <\/div>\n  <\/td>\n  <td data-type=\"character\" style=\"vertical-align: top;\">\n    <div class=\"form-group has-feedback\" style=\"margin-bottom: auto;\">\n      <input type=\"search\" placeholder=\"All\" class=\"form-control\" style=\"width: 100%;\"/>\n      <span class=\"glyphicon glyphicon-remove-circle form-control-feedback\"><\/span>\n    <\/div>\n  <\/td>\n  <td data-type=\"integer\" style=\"vertical-align: top;\">\n    <div class=\"form-group has-feedback\" style=\"margin-bottom: auto;\">\n      <input type=\"search\" placeholder=\"All\" class=\"form-control\" style=\"width: 100%;\"/>\n      <span class=\"glyphicon glyphicon-remove-circle form-control-feedback\"><\/span>\n    <\/div>\n    <div style=\"display: none;position: absolute;width: 200px;opacity: 1\">\n      <div data-min=\"12\" data-max=\"988\"><\/div>\n      <span style=\"float: left;\"><\/span>\n      <span style=\"float: right;\"><\/span>\n    <\/div>\n  <\/td>\n  <td data-type=\"integer\" style=\"vertical-align: top;\">\n    <div class=\"form-group has-feedback\" style=\"margin-bottom: auto;\">\n      <input type=\"search\" placeholder=\"All\" class=\"form-control\" style=\"width: 100%;\"/>\n      <span class=\"glyphicon glyphicon-remove-circle form-control-feedback\"><\/span>\n    <\/div>\n    <div style=\"display: none;position: absolute;width: 200px;opacity: 1\">\n      <div data-min=\"0\" data-max=\"97\"><\/div>\n      <span style=\"float: left;\"><\/span>\n      <span style=\"float: right;\"><\/span>\n    <\/div>\n  <\/td>\n  <td data-type=\"character\" style=\"vertical-align: top;\">\n    <div class=\"form-group has-feedback\" style=\"margin-bottom: auto;\">\n      <input type=\"search\" placeholder=\"All\" class=\"form-control\" style=\"width: 100%;\"/>\n      <span class=\"glyphicon glyphicon-remove-circle form-control-feedback\"><\/span>\n    <\/div>\n  <\/td>\n<\/tr>","data":[["1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","17","18","19","20","21","22","23","24","25","26","27","28","29","30","31","32","33","34","35","36","37","38","39","40","41","42","43","44","45","46","47","48","49","50","51","52","53","54","55","56","57","58","59","60","61","62","63","64","65","66","67","68","69","70","71","72","73","74","75","76","77","78","79","80","81","82","83","84","85","86","87","88","89","90","91","92","93","94","95","96","97","98","99","100"],["She The Forum","She The Forum","She The Forum","She The Forum","Ulang Tahun","She The Forum","Gimmicks","Gimmicks","Gimmicks","Gimmicks","Gimmicks","Gimmicks","Gimmicks","Gimmicks","Gimmicks","Founders","Survivor","Pinksta Live","Survivor",null,"Risiko Kanker Payudara",null,"Pinksta Live","Single Mom Survivor","She The Forum","She The Forum","She The Forum","Pinksta Live","Pinksta Live","Pinksta Live","Double Burden","10.000 Screening",null,"Survivor&Warriors Gathering","Survivor&Warriors Gathering","Survivor&Warriors Gathering","Survivor&Warriors Gathering","Survivor&Warriors Gathering","Survivor&Warriors Gathering","Survivor&Warriors Gathering","Survivor&Warriors Gathering","Survivor&Warriors Gathering","Survivor&Warriors Gathering","Survivor&Warriors Gathering","Survivor&Warriors Gathering","Survivor&Warriors Gathering","Survivor&Warriors Gathering","Survivor&Warriors Gathering","Menopause Dini","Sunbathing Treatment","Hari Kartini","Pink Story","Pinksta Live","Pinksta Live","Pinksta Live","Pinksta Live","Hidup Setelah Kanker","Getting Back to Work After Medication","How-To","Merchandise",null,"Psychology","SADARI","Aktivitas Fisik","Gimmicks",null,"Merawat tubuh selama pengobatan","Pinksta Live","Pinksta Live","Pinksta Live",null,"Cancer Survivorship Phase","Buka Bersama","Pink Story","Menopause Dini","Pinksta Live","Pinksta Live","Pinksta Live","Hidup Setelah Kanker","SADARI",null,null,"Survivor's POV","Valentine's Day","Gimmicks","Tanda-tanda Gejala","3 Pilar Utama Kanker Payudara","Hari Kartini","World Cancer Day","World Cancer Day","Mitos/Fakta","Pinksta Live","Pinksta Live","Pinksta Live",null,"Terlambat Mengenali Kanker Payudara","Pink Story","New Year","Pink Talk","New Year"],["Activation","Activation","Activation","Activation","Movement Highlight","Activation","Movement Highlight","Movement Highlight","Movement Highlight","Movement Highlight","Movement Highlight","Movement Highlight","Movement Highlight","Movement Highlight","Movement Highlight","Movement Highlight","Activation","Activation","Activation","Hari Raya","Educational","Hari Raya","Activation","Story Gimmick","Activation","Activation","Activation","Activation","Activation","Activation","Story Gimmick","Screening","Hari Raya","Activation","Activation","Activation","Activation","Activation","Activation","Activation","Activation","Activation","Activation","Activation","Activation","Activation","Activation","Activation","Story Gimmick","Educational","Story Gimmick","Activation","Activation","Activation","Activation","Activation","Educational","Educational","Movement Highlight","Movement Highlight","Hari Raya","Story Gimmick","Educational","Educational","Trendjacking","Hari Raya","Educational","Activation","Activation","Activation","Hari Raya","Educational","Movement Highlight","Activation","Educational","Activation","Activation","Activation","Story Gimmick","Educational","Hari Raya","Hari Raya","Story Gimmick","Story Gimmick","Movement Highlight","Educational","Educational","Movement Highlight","Movement Highlight","Movement Highlight","Educational","Activation","Activation","Activation","Hari Raya","Educational","Activation","Movement Highlight","Activation","Movement Highlight"],[134,248,245,123,243,174,147,72,81,46,50,38,73,56,77,128,157,125,264,21,60,49,104,112,103,50,21,171,95,243,86,82,43,12,14,14,18,17,18,257,28,91,33,25,47,273,45,988,90,95,384,428,175,58,118,137,239,127,151,101,45,222,78,100,195,32,216,161,61,525,208,361,137,287,477,133,69,202,241,64,44,60,121,102,129,99,185,486,298,173,160,66,157,192,60,196,88,306,254,94],[10,18,23,11,13,5,7,17,3,2,1,0,6,2,4,3,3,1,19,4,11,7,4,13,7,3,2,2,4,2,12,14,7,0,0,1,1,0,1,11,0,2,0,0,0,14,1,15,17,12,59,47,5,2,8,3,52,20,27,6,6,22,16,22,10,5,20,10,21,13,16,56,15,20,82,5,12,11,39,40,9,6,23,7,10,35,21,18,97,7,36,4,15,7,13,40,5,6,5,3],["<a href=\"https://www.instagram.com/p/DZcggHLzPTM/?igsh=MWN6cW9tZ3FrdXpxaQ==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DZcjJbyTkq-/?igsh=MXNwM2R5ZWIxYW91bA==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DZcggHLzPTM/?igsh=MWN6cW9tZ3FrdXpxaQ==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DZXHMwxE5ib/?igsh=MXF0NjM5eGl5a2RkbA==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DZO0FoLxEnA/?igsh=MWF6MWlzaXRjZmZseA==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DZKl0ROEY9u/?igsh=YWlrcW05YTExb3Nu\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DZJfcQRzQ-2/?igsh=MXNnODRkN2NpNm56cQ==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DZJfX1fzuQQ/?igsh=cnk4N2RzenE3cDVi\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DZJfVZdzPYR/?igsh=dnZwM3lwYjlxbXo5\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DZJfQ9Bz1HZ/?igsh=a2FudWhibmdnYjFn\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DZJfOL2TPI1/?igsh=eXJ3NHVuNGFyMHAz\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DZJfL36TKtk/?igsh=MWlpd2wzdHQ3OHJ2dA==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DZJe8_4zMSD/?igsh=c2RpeTBweGRqbmxk\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DZJe5MlzKl_/?igsh=MTl3dmpmaHB3MGpp\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DZJe14zTYNU/?igsh=MTc5NWV3MGZsazc2cw==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DZHccLFxowC/?igsh=eXA0MTBmam5vb2lp\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DZHcRApRpIc/?igsh=bTkxZjB4dW93dDB5\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DZHbILPxSAx/?igsh=aXBhYXZzZGJ1djBq\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DZAHFDYTc9J/?igsh=a3R5YXZpaTBwaW40\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DY_BNd9zNH8/?igsh=cWk0MzRrNWh5cG5z\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DY4LKmbTByj/?igsh=NDAwYTJxeTNrcWpr\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DY0aQuezrec/?igsh=MXducW8zZXRqeWIwdQ==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DYy9TqIEfmb/?igsh=MXhqdzZjNjJlNWQ5dQ==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DYy2JeRkRsP/?igsh=bmh0emlwNDBmcXNq\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DYwGnXxRa_9/?igsh=dTI4dTF5endwNDFo\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DYwGgtiRCb1/?igsh=ZHY3YnhqbGtvc2tr\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DYwGaPDR6F5/?igsh=MWJmanpwMDhtcXc1OQ==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DYoGZ-7xa52/?igsh=YTNlbWpubHRhcnU5\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DYoGWbVRB53/?igsh=NGRkNzN6b3ljODkx\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DYoGRaKRSkO/?igsh=MXhzejl5YWdxNXUxNw==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DYhBZAVEWlE/?igsh=cHUwejVwbmt5YXFs\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DYeUyUZEV7f/?igsh=cDcwcnZxY2M4c3hq\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DYS-cT7ExBU/?igsh=MW9xemt6NjlsbmY4Yg==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DYRs83kz9nv/?igsh=MTJ2bmFtazJqN2p1eA==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DYRsuToT5Te/?igsh=MTE4MnZnN2huY3l0bg==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DYRshCFTXYW/?igsh=NHdyamhsMm01Y2Rr\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DYRsAn2zZex/?igsh=MmdkZWhkdTZtdGNq\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DYRrhurT1em/?igsh=MWE5NHh6bmV2anhrbA==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DYRrGDezQ0d/?igsh=a2w1d3h5ZmRjcHNu\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DYOtddMEV6g/?img_index=7&igsh=ZHVieGNocXJnZ2E5\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DYOtN9WxUvP/?igsh=MXRlcmQyMTZwYW03aw==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DYOtKnbEcD5/?igsh=MXRvc293YXdxM3duaQ==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DYL68xCEe4X/?igsh=MXg1YmxhbGJ4d3kwcw==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DYL61SkEUFE/?igsh=dWdrYmJqOWppdG1s\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DYL6q2xkRzo/?igsh=bmZmOXF2a2hpOHNt\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DYB5iadR7i3/?igsh=dXF6bjhzbG4zMncx\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DYB2HXMEeWx/?igsh=bW1tNnc2ZmFmaWxx\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DXyXE_KzBnT/?igsh=MWp1ajMybXJ2NW9yNA==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DXwDxYqRgWQ/?igsh=ZXJmdGNwODh6ZTli\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DXohu4pkf-f/?igsh=MW95N3V2bDRzZXYwMg==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DXX0FuyEwlT/?igsh=MWIzY3c2enY1aDl6aA==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DXTyIIrTjOg/?igsh=YjQ4ZW9leWdoNGtl\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DXO9fTik-7r/?igsh=aDVrNGFtcnhpNHE2\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DXJxtIfE0YG/?igsh=N2M4aTB1c2hnY244\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DXJwuOXE8iQ/?igsh=MWMzOXpuYWR3NmJvbg==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DXJwilek7cY/?igsh=MWEyYnJobmJjYnUyeQ==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DXG6IFLkaez/?igsh=MTM5Nmc4OHJyOWZicQ==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DXEVuyfEYY7/?igsh=MXdoNmx0Y2owbXFpMQ==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DW3bcADEYE7/?igsh=MW9mNWp2bWpmb2NxNg==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DWyVDWnkTiG/?igsh=enJ1azVrM2JkcnN6\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DWpZ28Dky5V/?igsh=MWppYW91MjgzcGdnZQ==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DWn5z6uEVCV/?igsh=MXVpeGp5ejdzMjJiNg==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DWi3GKwEer7/?igsh=MXR2aWxrd200c3EwMw==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DWd1PQUkRyg/?igsh=ejRveGNoN3BiYTMw\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DWH7nTVTSXO/?igsh=Z2FuaW1raW9lbmo=\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DWC7v6wk5mA/?igsh=MW0xODUwZHFndzJ0bw==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DV5uGLbEjtL/?igsh=MWwwa3c3d3V6aG9hdw==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DVsc63NkW3p/?igsh=Ym11dHlreTlxaGZt\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DVsc1M-kUSX/?igsh=bzAzeWRxZmlqcWZt\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DVscCu6EYkz/?igsh=b3ZtODRmbWkwNTcz\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DVmvTlRk1EG/?igsh=MW15azR1MTRhcm0yaA==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DVlJ7y5kStI/?igsh=a2dpOGNncGxleXM4\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DVdVhjUkyZ7/?igsh=MTlybWdyaGJrdHA3Ng==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DVVF_kXE276/?igsh=MWdubzJoZGFkaTg4cA==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DVSSYSfE1ew/?igsh=MTQzN3cwOWVnbGpkeQ==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DVI8nz_keue/?igsh=ZzlwcTA4djY3OGUw\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DVI8eGHEc_5/?igsh=MXM2c2hqYTduZm13NQ==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DVI8J5sEYUZ/?igsh=bHZnZDNmd2Y5NTZq\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DVIT1u4EbPG/?igsh=MWkzdTZhdjZtMjM4NA==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DVFoGbpk3Nr/?igsh=dWVyZ3R0NGJ3NDdh\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DU61vNaE5KL/?igsh=MWwzcXB5ZHJ1em9oaQ==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DU1oI5xk1kY/?igsh=MTB3dHhqdTFncDU0dQ==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DU0M41Xk-km/?igsh=MTcyMDk1cHl0cTN2Ng==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DUt7vVRky3U/?igsh=MWRoYmlxZGJpMms5Yw==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DUqDPOvkxWj/?igsh=azgxN3V5NzlucTRx\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DUhrJUGEUGK/?igsh=MXA0dTV3N3ZzcTA3dQ==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DUaTgzXkeHD/?igsh=OTVndjE5cXNpN3F3\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DUUH-gfkw5-/?igsh=NnA3eGJyd3RyN2V6\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DUUH6PnE-SD/?igsh=MXZzNmF3NHVqYW5s\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DUUHtFHkyJy/?igsh=djMzc2EwbW5zdTYz\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DUDR0Lakc-P/?igsh=MWFwN2l3ZWxjdXMzMw==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DTu7W5Fk09E/?igsh=Z29qcmVzYmN2c25l\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DTu7QbhkyCl/?igsh=M3F2djhxdzR0c3dj\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DTu7N3Ok3By/?igsh=MWk4Y3I3Y2UxYjQwYQ==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DTjc5vmk7FI/?igsh=MW5mZnk0a2k4anF0OA==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DTfLeSxEXTC/?igsh=MXgxeGwzMnZhd3Fuaw==\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DTPtLbwkWzp/?igsh=Nm5heXU1Z3hxaG13\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DTH_6FvEViG/?igsh=d3dvbWZmbDQzNjgx\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/reel/DTFoKkgEz7y/?igsh=ZGJhNXMybzBzeHBt\"target= \"_blank\">Open<\/a>","<a href=\"https://www.instagram.com/p/DS8pNwXE_XF/?igsh=Y3dsZnF2d2UyZ2V4\"target= \"_blank\">Open<\/a>"]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th>No<\/th>\n      <th>Featured<\/th>\n      <th>ContentNiche<\/th>\n      <th>ClassicMetrics<\/th>\n      <th>PurposiveMetrics<\/th>\n      <th>URL<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":5,"autoWidth":true,"dom":"tp","scrollX":true,"columnDefs":[{"className":"dt-right","targets":[3,4]},{"name":"No","targets":0},{"name":"Featured","targets":1},{"name":"ContentNiche","targets":2},{"name":"ClassicMetrics","targets":3},{"name":"PurposiveMetrics","targets":4},{"name":"URL","targets":5}],"order":[],"orderClasses":false,"orderCellsTop":true,"lengthMenu":[5,10,25,50,100]}},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</section>
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button', {
+    text: function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+  });
+  clipboard.on('success', function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  });
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
